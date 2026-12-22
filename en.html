@@ -12,7 +12,7 @@
 <meta property="og:title" content="Bnei David Florentin">
 <meta property="og:description" content="A home for every searching soul. Synagogue and spiritual center in the heart of Florentin.">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Synagogue","name":"Bnei David","alternateName":"בני דוד פלורנטין","url":"https://aviay138.github.io/bnei-david/","image":"https://aviay138.github.io/bnei-david/img/share.jpg","telephone":"+972-58-794-3647","address":{"@type":"PostalAddress","streetAddress":"66 HaRav Yitzhak Yedidya Frenkel St.","addressLocality":"Tel Aviv-Yafo","addressCountry":"IL"},"sameAs":["https://www.facebook.com/bneydavid"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Synagogue","name":"Bnei David","alternateName":["בני דויד","בני דוד פלורנטין"],"url":"https://aviay138.github.io/bnei-david/","image":"https://aviay138.github.io/bnei-david/img/share.jpg","telephone":"+972-58-794-3647","address":{"@type":"PostalAddress","streetAddress":"66 HaRav Yitzhak Yedidya Frenkel St.","addressLocality":"Tel Aviv-Yafo","addressCountry":"IL"},"sameAs":["https://www.facebook.com/bneydavid","https://www.instagram.com/avrahamguy.art/"]}</script>
 <meta property="og:image" content="https://aviay138.github.io/bnei-david/img/share.jpg">
 <meta name="theme-color" content="#F6EFDE">
 <style>
@@ -34,7 +34,7 @@ a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 img{display:block;width:100%;height:auto}
 h2{margin:0;font:900 clamp(42px,6vw,84px)/1.02 Ruhl,serif;text-wrap:balance}
-h3{margin:0;font:900 32px/1.12 Ruhl,serif}
+h3{margin:0;font:900 32px/1.12 Ruhl,serif;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 section{padding:clamp(60px,7vw,100px) var(--pad)}
 .in{max-width:1280px;margin-inline:auto}
@@ -113,22 +113,32 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <style>
 #times{background:var(--blue);color:#fff}
 #times a:not(.btn):hover{color:#FFD98A}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:26px;margin-top:40px}
-.slot{background:#FFF9EA;color:var(--ink);padding:26px 24px 22px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:8px}
-.slot b{font:900 58px/1 Ruhl,serif;font-variant-numeric:lining-nums;min-height:58px}
-.slot .go{margin-top:auto;color:var(--ink)}#times .slot a.go:hover{color:var(--red)}
-.slot small{font-size:16px}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:42px}
+.day{position:relative;background:#FFF9EA;color:var(--ink);padding:30px 26px 22px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:8px}
+.day>b{font-size:19px;color:var(--red)}.day h3{font-size:34px}
+.day time,.daily time{font:900 60px/1 Ruhl,serif;font-variant-numeric:lining-nums}
+.day .go{margin-top:auto;color:var(--ink)}#times .day a.go:hover{color:var(--red)}
+.day.now{background:var(--sun)}.day.now>b{color:var(--ink)}
+.day.now::after{content:"Today";position:absolute;top:-17px;inset-inline-end:20px;background:var(--red);color:#fff;font:29px/1 Hand,cursive;padding:7px 16px 5px;transform:rotate(3deg)}
+.daily{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;margin-top:44px;padding-top:30px;border-top:2px solid #fff}
+.daily time,.daily .ask{display:block;font-size:46px;margin-bottom:6px}.daily .ask{font:900 34px/46px Ruhl,serif}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr);gap:34px}.daily{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="times"><div class="in">
-<h2>When to come</h2>
-<p style="font-size:20px;margin-top:14px;max-width:46em"><span id="when">Weekday prayers, by sunset in Tel Aviv</span></p>
-<div class="slots">
-<div class="slot" style="--r:-1deg"><h3>Mincha</h3><b id="mincha"></b><small>20 minutes before sunset</small></div>
-<div class="slot" style="--r:.8deg"><h3>Arvit</h3><b id="arvit"></b><small>20 minutes after sunset</small></div>
-<div class="slot" style="--r:-.7deg"><h3>Classes and song evenings</h3><p>Message us and we’ll tell you when the next one is.</p><a class="go wa" data-he="היי, מתי השיעור או ערב הניגון הבא?" data-en="Hi, when is the next class or song evening?" href="https://wa.me/972587943647">When is the next one?</a></div>
-<div class="slot" style="--r:1deg;background:var(--sun)"><h3>Shabbat</h3><p>Want to join us for Shabbat? Ask us about times.</p><a class="go wa" data-he="היי, מה זמני התפילות בשבת הקרובה?" data-en="Hi, what are the prayer times this Shabbat?" href="https://wa.me/972587943647">Ask about Shabbat</a></div>
+<h2>This week at Bnei David</h2>
+<p id="when" style="font-size:21px;margin-top:14px;max-width:46em">Three regular gatherings a week, with prayer and study every day.</p>
+<div class="week">
+<div class="day" data-d="1" style="--r:-1deg"><b>Monday</b><h3>Happy Monday</h3><time>08:00</time><p>Shacharit, the morning prayer, with instruments and joy. Bring an instrument!</p><a class="go wa" data-he="היי, אשמח להצטרף לתפילה של יום שני השמח" data-en="Hi, I’d love to join the Happy Monday prayer" href="https://wa.me/972587943647">I’m coming</a></div>
+<div class="day" data-d="3" style="--r:.8deg"><b>Wednesday</b><h3>Music class with Amos Yifrach</h3><time>20:00</time><p>Playing the oud and learning piyutim, Jewish liturgical songs.</p><a class="go wa" data-he="היי, אשמח להצטרף לשיעור הנגינה ביום רביעי" data-en="Hi, I’d love to join the Wednesday music class" href="https://wa.me/972587943647">Join the class</a></div>
+<div class="day" data-d="4" style="--r:-.6deg"><b>Thursday</b><h3>Or HaChaim study and song</h3><time>20:00</time><p>Study of the Or HaChaim, then melodies into the night.</p><a class="go wa" data-he="היי, אשמח להצטרף ללימוד ולניגונים ביום חמישי" data-en="Hi, I’d love to join the Thursday study and song" href="https://wa.me/972587943647">Join the evening</a></div>
 </div>
-<p style="margin-top:30px">Ashkenazi tradition. Please confirm prayer times with the synagogue caretaker before visiting.</p>
+<div class="daily">
+<div><time>18:00</time><strong>Gemara class</strong><br>Every day, with Rabbi Yechezkel Shulevitz</div>
+<div><time>19:00</time><strong>Arvit, evening prayer</strong><br>Every day</div>
+<div><time id="mincha"></time><strong>Mincha, afternoon prayer</strong><br>Weekdays, 20 minutes before sunset</div>
+<div><span class="ask">Shabbat</span><a class="wa" data-he="היי, מה זמני התפילות בשבת הקרובה?" data-en="Hi, what are the prayer times this Shabbat?" href="https://wa.me/972587943647">Ask us about times</a></div>
+</div>
+<p style="margin-top:32px">Ashkenazi tradition. Please confirm times before visiting.</p>
 </div></section>
 
 <style>
@@ -168,7 +178,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <section id="activity"><div class="in">
 <h2>What’s happening here</h2>
 <div class="acts">
-<div class="act"><h3>Evenings of song</h3><p>Gatherings of song and traditional melodies, with open hearts and awakened souls.</p><a class="go wa" data-he="היי, אשמח להצטרף לערב ניגון. מתי הבא?" data-en="Hi, I’d love to join an evening of song. When is the next one?" href="https://wa.me/972587943647">Join an evening</a></div>
+<div class="act"><h3>Evenings of song</h3><p>Every Thursday after the study: song and traditional melodies into the night, with open hearts and awakened souls.</p><a class="go wa" data-he="היי, אשמח להצטרף לערב ניגון ביום חמישי" data-en="Hi, I’d love to join a Thursday evening of song" href="https://wa.me/972587943647">Join an evening</a></div>
 <div class="act"><h3>Classes</h3><p>Study the inner teachings of the Torah, the Kabbalah of the Ari, and the holy Zohar.</p><a class="go" href="https://aviay138.github.io/kabbalah-lessons/">All recorded lessons</a></div>
 <div class="act"><h3>Workshops</h3><p>Experiential learning journeys, including “Study of the Seven Lands”, a map of the soul.</p><a class="go wa" data-he="היי, אשמח לפרטים על הסדנאות" data-en="Hi, I’d like details about the workshops" href="https://wa.me/972587943647">Workshop details</a></div>
 <div class="act"><h3>Bar mitzvah</h3><p>For secular families too.</p><a class="go wa" data-he="היי, אנחנו מתכננים בר מצווה ואשמח לפרטים" data-en="Hi, we’re planning a bar mitzvah and would like details" href="https://wa.me/972587943647">Plan a bar mitzvah</a></div>
@@ -238,6 +248,10 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <p style="font-size:20px">Rabbi Avraham Guy Barchil is also a painter and comics artist. His paintings draw on the Zohar, the Talmud and Kabbalah, and some of them hang on the synagogue walls.</p></div>
 <div class="wall" id="wall"></div>
 <button class="btn" id="more" type="button">See all 21 works</button>
+<div class="extra">
+<div style="background:var(--sun);color:var(--ink)"><h3>Paintings for sale</h3><p>Fallen for a painting? Tell us which one and we’ll get back to you with the details.</p><a class="btn wa" style="margin-top:auto" data-he="היי, אשמח לפרטים על רכישת ציור של אברהם גיא" data-en="Hi, I’d like details about buying a painting by Avraham Guy" href="https://wa.me/972587943647">Ask about a painting</a></div>
+<div style="background:var(--blue);color:#fff"><h3>HaMa’avar Museum</h3><p>Open weekdays, 12:00–20:00.<br>66 Yedidya Frenkel St., Tel Aviv.</p><a class="btn" style="background:#fff;color:var(--ink);margin-top:auto" href="https://www.instagram.com/avrahamguy.art/">Avraham Guy on Instagram</a></div>
+</div>
 </div></section>
 <dialog id="box" aria-label="יצירה / Artwork"><img id="big" alt=""><div dir="ltr"><button type="button" id="prev" aria-label="הקודמת / Previous">&larr;</button><span id="num"></span><button type="button" id="next" aria-label="הבאה / Next">&rarr;</button><button type="button" id="shut">Close</button></div></dialog>
 
@@ -291,7 +305,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:26px var(--pad)}footer s
 <div><a class="btn" style="font-size:22px;min-height:66px;padding-inline:48px" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate to Bnei David</a><p style="margin-top:12px">Payment opens on Grow’s checkout page.</p></div>
 </div></section>
 
-<footer><span>Bnei David community · Florentin, Tel Aviv</span><a href="https://www.facebook.com/bneydavid">Facebook</a><a href="#top">Back to top</a></footer>
+<footer><span>Bnei David community · Florentin, Tel Aviv</span><a href="https://www.facebook.com/bneydavid">Facebook</a><a href="https://www.instagram.com/avrahamguy.art/">Instagram</a><a href="#top">Back to top</a></footer>
 <div class="bar"><a class="btn wa" data-he="היי, ראיתי את האתר ואשמח לבוא. מתי כדאי?" data-en="Hi, I saw your website and would love to visit. When is a good time?" href="https://wa.me/972587943647">WhatsApp</a><a class="btn line" href="#visit">Find us</a><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div>
 
 <script>
@@ -309,14 +323,12 @@ function sunset(d){
   return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())+(720-4*(lng-ha)-eq)*6e4;
 }
 function times(){
-  const tz='Asia/Jerusalem', l=root.lang;
+  const tz='Asia/Jerusalem';
   const [y,m,dd]=new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date()).split('-').map(Number);
-  let d=new Date(Date.UTC(y,m-1,dd,12)), today=true;
-  if(d.getUTCDay()>4||Date.now()>sunset(d)+20*6e4){do d=new Date(+d+864e5);while(d.getUTCDay()>4);today=false}
-  const s=sunset(d), f=t=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(t);
-  $('mincha').textContent=f(s-20*6e4); $('arvit').textContent=f(s+20*6e4);
-  const day=new Intl.DateTimeFormat(l==='he'?'he-IL':'en-US',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(d);
-  $('when').textContent=l==='he'?`${today?'היום, ':''}${day}. השקיעה בתל אביב בשעה ${f(s)}.`:`${today?'Today, ':''}${day}. Sunset in Tel Aviv is at ${f(s)}.`;
+  let d=new Date(Date.UTC(y,m-1,dd,12));
+  document.querySelectorAll('.day').forEach(c=>c.classList.toggle('now',+c.dataset.d===d.getUTCDay()));
+  while(d.getUTCDay()>4)d=new Date(+d+864e5);
+  $('mincha').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(sunset(d)-20*6e4);
 }
 /* גלריה / gallery */
 const art=[["12", 1113, 773], ["09", 1157, 773], ["16", 1160, 773], ["10", 1143, 772], ["02", 1170, 585], ["17", 1169, 773], ["18", 1153, 773], ["08", 1060, 773], ["13", 1118, 773], ["19", 786, 773], ["15", 772, 773], ["07", 1058, 774], ["14", 548, 771], ["20", 587, 369], ["21", 522, 773], ["11", 1170, 524], ["06", 330, 430], ["03", 392, 438], ["04", 424, 490], ["05", 385, 600], ["01", 1186, 790]];
