@@ -186,15 +186,24 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 .snaps .pic{grid-column:span 2}.snaps .w{grid-column:span 3}
 @media(max-width:820px){.snaps{gap:38px 22px}.snaps .pic{grid-column:span 3}.snaps .w,.snaps .pic:first-child{grid-column:span 6}.snaps .pic:first-child img{aspect-ratio:1.25}}
 </style>
+<style>
+.reel{position:relative}
+.reel ul{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:0 0 14px;list-style:none;scrollbar-color:var(--ink) transparent}
+.reel li{flex:none;scroll-snap-align:start;background:#fff;padding:9px;box-shadow:0 5px 14px rgba(40,30,20,.25)}
+.reel li img{height:clamp(210px,25vw,310px);width:auto;max-width:none}
+.reel div{display:flex;gap:10px;margin-top:12px}
+.reel button{width:52px;height:48px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:700 21px Heebo,Arial,sans-serif;cursor:pointer}.reel button:hover{background:var(--red)}
+</style>
 <section id="album"><div class="in">
 <h2>Moments at Bnei David</h2>
 <div class="snaps">
 <figure class="pic" style="--r:2deg;--t:rgba(255,244,214,.88)"><img src="img/study.webp" width="620" height="681" loading="lazy" alt="Studying together around a table"><figcaption>Study and conversation</figcaption></figure>
 <figure class="pic" style="--r:-2deg;--t:rgba(184,50,12,.75)"><img src="img/street.webp" width="620" height="681" loading="lazy" alt="The community in the street in the evening"><figcaption>An evening outside</figcaption></figure>
 <figure class="pic" style="--r:1.4deg;--t:rgba(15,95,158,.75)"><img src="img/table.webp" width="698" height="765" style="aspect-ratio:620/681" loading="lazy" alt="Gathering around the blue table"><figcaption>Around the blue table</figcaption></figure>
-<figure class="pic w" style="--r:-1.3deg"><img src="img/accordion.webp" width="720" height="435" style="aspect-ratio:1.7" loading="lazy" alt="Playing the accordion in the synagogue"><figcaption>There’s an accordion, too</figcaption></figure>
-<figure class="pic w" style="--r:1.2deg;--t:rgba(255,244,214,.88)"><img src="img/library.webp" width="1240" height="648" style="aspect-ratio:1.7" loading="lazy" alt="Bookshelves and tables beside the windows"><figcaption>The corner by the window</figcaption></figure>
+<figure class="pic w" style="--r:-1.3deg"><img src="img/g10.webp" width="748" height="399" style="aspect-ratio:1.7" loading="lazy" alt="An evening of song: accordion, guitar and drum around the table"><figcaption>An evening of song</figcaption></figure>
+<figure class="pic w" style="--r:1.2deg;--t:rgba(255,244,214,.88)"><img src="img/g9.webp" width="748" height="399" style="aspect-ratio:1.7" loading="lazy" alt="The community at prayer, seen from above"><figcaption>Prayer, from above</figcaption></figure>
 </div>
+<div class="reel" data-reel="album" style="margin-top:56px"></div>
 </div></section>
 
 <section style="background:var(--ink);color:#fff;padding-block:40px"><div class="in" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px"><p style="font:900 clamp(28px,3.4vw,44px)/1.1 Ruhl,serif">Love this place? Help it carry on.</p><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div></section>
@@ -206,6 +215,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <p style="font-size:20px;margin:22px 0 28px">Groups come to us for a visit, a class and a gathering among the books and paintings. Tell us who you are and when you’d like to come.</p>
 <a class="btn wa" data-he="היי, אנחנו קבוצה ונשמח לתאם ביקור בבית הכנסת" data-en="Hi, we’re a group and would like to arrange a visit" href="https://wa.me/972587943647">Arrange a visit</a>
 </div>
+</div><div class="in"><div class="reel" data-reel="visits" style="margin-top:56px"></div>
 </div></section>
 
 <style>
@@ -314,6 +324,13 @@ function wall(){
   const he=root.lang==='he';
   $('wall').innerHTML=art.map(([n,w,h],i)=>`<button type="button" data-i="${i}" aria-label="${he?'הגדלת יצירה':'Enlarge work'} ${i+1}"><img src="img/art${n}.webp" width="${w}" height="${h}" loading="lazy" alt="${he?'יצירה של אברהם גיא, מספר':'Work by Avraham Guy, number'} ${i+1}"></button>`).join('');
 }
+const reels={"album": [ ["g1", 434, 476, "מפגש קהילתי ליד הדוכן", "Community gathering beside the lectern"], ["g3", 434, 476, "קריאה בספרי קודש בקהילה", "Community reading of sacred texts"], ["g4", 434, 476, "מפגש לימוד ליד החלונות הכחולים", "Study gathering beside the blue windows"], ["g5", 434, 476, "סעודה משותפת בבית הכנסת", "A shared meal in the synagogue"], ["g6", 434, 476, "לימוד ושיחה סביב השולחן", "Study and conversation around the table"], ["accordion", 720, 435, "נגינה באקורדיון בבית הכנסת", "Playing the accordion in the synagogue"], ["library", 1236, 644, "ספרייה ושולחנות ליד החלונות", "Bookshelves and tables beside the windows"], ["g7", 748, 399, "ספרים ויצירות אמנות בבית הכנסת", "Books and artwork in the synagogue"], ["g8", 748, 399, "הדוכן הכחול ומקומות הישיבה", "The blue lectern and seating"], ["g11", 748, 399, "שולחנות וספרים בחלל בית הכנסת", "Tables and books in the synagogue interior"], ["g12", 748, 399, "מבט על הדוכן והספרייה", "View of the lectern and bookshelves"]], "visits": [ ["t1", 523, 702, "תמונה קבוצתית של מבקרים", "A group photo of visitors"], ["t2", 523, 388, "מבט מלמעלה על מבקרות ועל הבימה", "Visitors and the bimah from above"], ["t3", 523, 389, "מבקרות מאזינות לשיעור ליד הבימה", "Visitors listening to a class beside the bimah"], ["t4", 523, 702, "מבקרות מאזינות במהלך מפגש", "Visitors listening during a gathering"], ["t5", 523, 389, "מבקרות סביב שולחנות הלימוד", "Visitors around the study tables"], ["t6", 523, 389, "מבקרות יושבות ליד הבימה בזמן שיחה", "Visitors seated beside the bimah during a talk"], ["t7", 523, 388, "מבקרות יושבות מול הבימה ולצד ארון הקודש", "Visitors facing the bimah, beside the ark"], ["t8", 523, 389, "האולם במהלך מפגש קהילתי", "The hall during a community gathering"], ["t9", 523, 388, "מבקרים מתאספים בבית הכנסת", "Visitors gathering in the synagogue"], ["t10", 523, 388, "מבקרות סביב שולחנות ובימה כחולה", "Visitors around tables and the blue bimah"], ["t11", 523, 389, "מבקרות מאזינות בין הספרים והציורים", "Visitors listening among the books and paintings"], ["t12", 523, 388, "מפגש לימוד ליד הבימה והספרים", "Study gathering beside the bimah and books"]]};
+document.querySelectorAll('.reel').forEach(b=>{
+  const he=root.lang==='he';
+  b.innerHTML='<ul tabindex="0" aria-label="'+(he?'תמונות נוספות':'More photos')+'">'+reels[b.dataset.reel].map(([n,w,h,a,c])=>`<li><img src="img/${n}.webp" width="${w}" height="${h}" loading="lazy" alt="${he?a:c}"></li>`).join('')+'</ul><div><button type="button" data-d="-1" aria-label="'+(he?'הקודם':'Previous')+'">'+(he?'→':'←')+'</button><button type="button" data-d="1" aria-label="'+(he?'הבא':'Next')+'">'+(he?'←':'→')+'</button></div>';
+  const u=b.querySelector('ul');
+  b.onclick=e=>{const t=e.target.closest('button');if(t)u.scrollBy({left:t.dataset.d*(he?-1:1)*u.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+});
 let at=0;
 const show=i=>{at=(i+art.length)%art.length;$('big').src=`img/art${art[at][0]}.webp`;$('big').alt=(root.lang==='he'?'יצירה של אברהם גיא, מספר ':'Work by Avraham Guy, number ')+(at+1);$('num').textContent=`${at+1} / ${art.length}`};
 $('wall').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('box').showModal()}};
