@@ -19,6 +19,7 @@
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name Bnei David filled with a painting, beside a photo of the synagogue from above">
 <link rel="icon" type="image/png" href="img/icon-48.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="author" content="Avihay Aharony">
 <meta name="theme-color" content="#F6EFDE">
 <style>
 @font-face{font-family:Ruhl;font-weight:500;src:url(fonts/ruhl-he-500.woff2);unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F;font-display:swap}
@@ -34,12 +35,13 @@
 :root{color-scheme:light;--paper:#F6EFDE;--ink:#1B2350;--blue:#0F5F9E;--red:#B8320C;--sun:#F0A820;--pad:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper) url(img/paper.png);color:var(--ink);font:18px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper) url(img/paper.png);color:var(--ink);font:1.125rem/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)!important}
+.skip{position:fixed;top:-90px;inset-inline-start:16px;z-index:60;background:var(--ink);color:#fff;font-weight:700;padding:14px 24px}.skip:focus{top:12px;color:#fff}
 img{display:block;width:100%;height:auto}
-h2{margin:0;font:900 clamp(42px,6vw,84px)/1.02 Ruhl,serif;text-wrap:balance}
-h3{margin:0;font:900 32px/1.12 Ruhl,serif;text-wrap:balance}
+h2{margin:0;font:900 clamp(2.625rem,6vw,5.25rem)/1.02 Ruhl,serif;text-wrap:balance}
+h3{margin:0;font:900 2rem/1.12 Ruhl,serif;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 section{padding:clamp(60px,7vw,100px) var(--pad)}
 .in{max-width:1280px;margin-inline:auto}
@@ -52,59 +54,61 @@ section{padding:clamp(60px,7vw,100px) var(--pad)}
 .pic:hover{transform:rotate(0)}
 .pic::before{content:"";position:absolute;z-index:1;top:-15px;inset-inline-start:var(--x,36%);width:118px;height:31px;background:var(--t,rgba(240,168,32,.8));transform:rotate(-3deg)}
 .pic img{object-fit:cover}
-.pic figcaption,.hand{font:27px/1.25 Hand,cursive}
+.pic figcaption,.hand{font:1.6875rem/1.25 Hand,cursive}
 .pic figcaption{padding:9px 5px 1px}
 .brush{height:clamp(20px,3.6vw,48px);width:100%}
-@media(max-width:700px){body{padding-bottom:76px;font-size:17px}}
+@media(max-width:700px){body{padding-bottom:76px;font-size:1.0625rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <style>
 header{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;align-items:center;gap:12px 26px;padding:10px var(--pad);border-bottom:2px solid var(--ink)}
-header .name{font:900 27px/1 Ruhl,serif;text-decoration:none;margin-inline-end:auto}
-nav{display:flex;gap:22px}nav a{text-decoration:none;padding:11px 0;font-size:17px}
-.lang{font-weight:700;font-size:16px;padding:10px 4px}
+header .name{font:900 1.6875rem/1 Ruhl,serif;text-decoration:none;margin-inline-end:auto}
+nav{display:flex;gap:22px}nav a{text-decoration:none;padding:11px 0;font-size:1.0625rem}
+.lang{font-weight:700;font-size:1rem;padding:10px 4px}
 header .give{background:var(--sun);font-weight:700;text-decoration:none;padding:9px 20px;border-radius:4px}header .give:hover{color:var(--ink);background:#FFC04A}
 #burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;cursor:pointer;color:var(--ink)}
-@media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--paper);border-bottom:2px solid var(--ink);flex-direction:column;gap:0;padding:8px var(--pad) 16px}nav.show{display:flex}nav a{padding:13px 0;font-size:20px;border-bottom:1px solid #C9BFA3}}
+@media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--paper);border-bottom:2px solid var(--ink);flex-direction:column;gap:0;padding:8px var(--pad) 16px}nav.show{display:flex}nav a{padding:13px 0;font-size:1.25rem;border-bottom:1px solid #C9BFA3}}
 @media(max-width:420px){header{gap:8px}header .give{padding:9px 14px}}
 </style>
 <header>
 <a class="name" href="#top">Bnei David</a>
-<nav id="nav">
+<nav id="nav" aria-label="Main menu">
 <a href="#times">Times</a><a href="#about">About</a><a href="#activity">Activities</a><a href="#album">Photos</a><a href="#art">Art</a><a href="#watch">Videos & press</a><a href="#visit">Visit</a>
 </nav>
 <a class="lang" href="index.html" hreflang="he" lang="he">עברית</a>
 <a class="give" href="#donate">Donate</a>
 <button id="burger" type="button" aria-label="תפריט / Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
 </header>
+<main id="main" tabindex="-1">
 
 <style>
 #top{padding-top:clamp(18px,2.4vw,34px)}
 h1{margin:0;font:900 clamp(92px,min(27vw,20vw + 26px),330px)/.94 Ruhl,serif;letter-spacing:-.02em;white-space:nowrap}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){h1{width:max-content;padding-block:.02em .06em;color:transparent;background:url(img/art09.webp) 50% 40%/112% auto;-webkit-background-clip:text;background-clip:text;animation:drift 26s ease-in-out infinite alternate}}
 @keyframes drift{from{background-position:0 25%}to{background-position:100% 70%}}
-html[lang=en] h1{font-size:clamp(66px,18.2vw,240px);line-height:1.02}
+html[lang=en] h1{font-size:clamp(50px,18.2vw,240px);line-height:1.02}
 #top .brush{margin-top:10px;animation:paint 1.1s .15s ease-out both}
 @keyframes paint{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px 72px;align-items:center;margin-top:34px}
-.lead{font-size:clamp(21px,2.1vw,28px);line-height:1.45}
+.lead{font-size:clamp(1.3125rem,2.1vw,1.75rem);line-height:1.45}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .pair{display:grid;grid-template-columns:1.18fr 1fr;align-items:start}
 .pair .pic:last-child{margin-top:26%;margin-inline-start:-9%;z-index:2}
 .pair img{aspect-ratio:1/1.06}
 @media(max-width:820px){.open{grid-template-columns:minmax(0,1fr)}.open .pair{order:0}}
-@media(max-width:480px){.cta .btn{flex:1 1 100%}.pic figcaption{font-size:22px}.pic{padding:9px 9px 7px}}
+@media(max-width:480px){.cta .btn{flex:1 1 100%}.pic figcaption{font-size:1.375rem}.pic{padding:9px 9px 7px}}
 </style>
 <section id="top"><div class="in">
 <h1>Bnei David</h1>
 <img class="brush" src="img/b2.png" alt="">
 <div class="open">
 <div>
-<p class="hand" style="color:var(--red);font-size:34px;margin-bottom:14px">A home for every searching soul</p>
+<p class="hand" style="color:var(--red);font-size:2.125rem;margin-bottom:14px">A home for every searching soul</p>
 <p class="lead">A synagogue and spiritual center for exploring the inner teachings of the Torah, the Kabbalah of the Ari and the holy Zohar, in the heart of Tel Aviv’s most vibrant neighborhood.</p>
 <div class="cta"><a class="btn wa" data-he="היי, ראיתי את האתר ואשמח לבוא. מתי כדאי?" data-en="Hi, I saw your website and would love to visit. When is a good time?" href="https://wa.me/972587943647">I’d like to come</a><a class="btn line" href="#visit">Find us</a></div>
 </div>
@@ -120,18 +124,18 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 #times a:not(.btn):hover{color:#FFD98A}
 .week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:42px}
 .day{position:relative;background:#FFF9EA;color:var(--ink);padding:30px 26px 22px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:8px}
-.day>b{font-size:19px;color:var(--red)}.day h3{font-size:34px}
-.day time,.daily time{font:900 60px/1 Ruhl,serif;font-variant-numeric:lining-nums}
+.day>b{font-size:1.1875rem;color:var(--red)}.day h3{font-size:2.125rem}
+.day time,.daily time{font:900 3.75rem/1 Ruhl,serif;font-variant-numeric:lining-nums}
 .day .go{margin-top:auto;color:var(--ink)}#times .day a.go:hover{color:var(--red)}
 .day.now{background:var(--sun)}.day.now>b{color:var(--ink)}
-.day.now::after{content:"Today";position:absolute;top:-17px;inset-inline-end:20px;background:var(--red);color:#fff;font:29px/1 Hand,cursive;padding:7px 16px 5px;transform:rotate(3deg)}
+.day.now::after{content:"Today";position:absolute;top:-17px;inset-inline-end:20px;background:var(--red);color:#fff;font:1.8125rem/1 Hand,cursive;padding:7px 16px 5px;transform:rotate(3deg)}
 .daily{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;margin-top:44px;padding-top:30px;border-top:2px solid #fff}
-.daily time,.daily .ask{display:block;font-size:46px;margin-bottom:6px}.daily .ask{font:900 34px/46px Ruhl,serif}
+.daily time,.daily .ask{display:block;font-size:2.875rem;margin-bottom:6px}.daily .ask{font:900 2.125rem/2.875rem Ruhl,serif}
 @media(max-width:900px){.week{grid-template-columns:minmax(0,1fr);gap:34px}.daily{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="times"><div class="in">
 <h2>This week at Bnei David</h2>
-<p id="when" style="font-size:21px;margin-top:14px;max-width:46em">Three regular gatherings a week, with prayer and study every day.</p>
+<p id="when" style="font-size:1.3125rem;margin-top:14px;max-width:46em">Three regular gatherings a week, with prayer and study every day.</p>
 <div class="week">
 <div class="day" data-d="1" style="--r:-1deg"><b>Monday</b><h3>Happy Monday</h3><time>08:00</time><p>Shacharit, the morning prayer, with instruments and joy. Bring an instrument!</p><a class="go wa" data-he="היי, אשמח להצטרף לתפילה של יום שני השמח" data-en="Hi, I’d love to join the Happy Monday prayer" href="https://wa.me/972587943647">I’m coming</a></div>
 <div class="day" data-d="3" style="--r:.8deg"><b>Wednesday</b><h3>Music class with Amos Yifrach</h3><time>20:00</time><p>Playing the oud and learning piyutim, Jewish liturgical songs.</p><a class="go wa" data-he="היי, אשמח להצטרף לשיעור הנגינה ביום רביעי" data-en="Hi, I’d love to join the Wednesday music class" href="https://wa.me/972587943647">Join the class</a></div>
@@ -153,8 +157,8 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <section id="about"><div class="in two">
 <div>
 <h2>An open door in Florentin</h2>
-<p style="font-size:20px;margin-top:24px">Bnei David is a synagogue and community in Florentin, opening its doors to anyone who wants to explore the depth of Jewish tradition: religious and secular, longtime residents and newcomers alike.</p>
-<p style="font-size:20px;margin-top:16px">Alongside prayer, the center offers study of Kabbalah and Hasidism: the teachings of the Zohar, Sefer Yetzirah, Rabbi Moshe Cordovero, the Ari, and Rabbi Nachman.</p>
+<p style="font-size:1.25rem;margin-top:24px">Bnei David is a synagogue and community in Florentin, opening its doors to anyone who wants to explore the depth of Jewish tradition: religious and secular, longtime residents and newcomers alike.</p>
+<p style="font-size:1.25rem;margin-top:16px">Alongside prayer, the center offers study of Kabbalah and Hasidism: the teachings of the Zohar, Sefer Yetzirah, Rabbi Moshe Cordovero, the Ari, and Rabbi Nachman.</p>
 <ul class="tags"><li>Women’s section</li><li>Wheelchair access</li><li>Children’s prayer</li><li>Event hall</li></ul>
 </div>
 <figure class="pic" style="--r:1.6deg;--x:12%;--t:rgba(184,50,12,.7)"><img src="img/inside.webp" width="1240" height="648" style="aspect-ratio:1.5" alt="The synagogue interior with its blue furniture"><figcaption>The bimah, the books and the table</figcaption></figure>
@@ -175,7 +179,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <style>
 .acts{margin-top:36px;border-bottom:2px solid var(--ink)}
 .act{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) auto;gap:6px 36px;align-items:center;border-top:2px solid var(--ink);padding:24px 0}
-.act h3{font-size:38px}
+.act h3{font-size:2.375rem}
 @media(max-width:820px){.act{grid-template-columns:minmax(0,1fr)}}
 .extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px;margin-top:56px}
 .extra>div{padding:36px 32px;display:flex;flex-direction:column;align-items:start;gap:14px}
@@ -207,7 +211,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 .reel li{flex:none;scroll-snap-align:start;background:#fff;padding:9px;box-shadow:0 5px 14px rgba(40,30,20,.25)}
 .reel li img{height:clamp(210px,25vw,310px);width:auto;max-width:none}
 .reel div{display:flex;gap:10px;margin-top:12px}
-.reel button{width:52px;height:48px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:700 21px Heebo,Arial,sans-serif;cursor:pointer}.reel button:hover{background:var(--red)}
+.reel button{width:52px;height:48px;border:0;border-radius:4px;background:var(--ink);color:#fff;font:700 1.3125rem Heebo,Arial,sans-serif;cursor:pointer}.reel button:hover{background:var(--red)}
 </style>
 <section id="album"><div class="in">
 <h2>Moments at Bnei David</h2>
@@ -221,13 +225,13 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <div class="reel" data-reel="album" style="margin-top:56px"></div>
 </div></section>
 
-<section style="background:var(--ink);color:#fff;padding-block:40px"><div class="in" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px"><p style="font:900 clamp(28px,3.4vw,44px)/1.1 Ruhl,serif">Love this place? Help it carry on.</p><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div></section>
+<section style="background:var(--ink);color:#fff;padding-block:40px"><div class="in" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px"><p style="font:900 clamp(1.75rem,3.4vw,2.75rem)/1.1 Ruhl,serif">Love this place? Help it carry on.</p><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div></section>
 
 <section id="groups"><div class="in two">
 <figure class="pic" style="--r:-1.4deg;--t:rgba(15,95,158,.7)"><img src="img/group.webp" width="1050" height="782" loading="lazy" alt="A group of visitors beside the blue bimah"></figure>
 <div>
 <h2>Coming as a group?</h2>
-<p style="font-size:20px;margin:22px 0 28px">Groups come to us for a visit, a class and a gathering among the books and paintings. Tell us who you are and when you’d like to come.</p>
+<p style="font-size:1.25rem;margin:22px 0 28px">Groups come to us for a visit, a class and a gathering among the books and paintings. Tell us who you are and when you’d like to come.</p>
 <a class="btn wa" data-he="היי, אנחנו קבוצה ונשמח לתאם ביקור בבית הכנסת" data-en="Hi, we’re a group and would like to arrange a visit" href="https://wa.me/972587943647">Arrange a visit</a>
 </div>
 </div><div class="in"><div class="reel" data-reel="visits" style="margin-top:56px"></div>
@@ -238,19 +242,18 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 .wall{columns:3;column-gap:18px;margin-top:44px}
 .wall button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 18px;cursor:zoom-in;break-inside:avoid}
 .wall img{transition:filter .2s}.wall button:hover img{filter:brightness(1.12)}
-.wall button:focus-visible{outline-color:#FFD98A}
-#more{background:var(--sun);color:var(--ink);border:0;font:700 18px Heebo,Arial,sans-serif;cursor:pointer;margin-top:20px}
+#more{background:var(--sun);color:var(--ink);border:0;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer;margin-top:20px}
 .wall:not(.all) button:nth-child(n+10){display:none}
 @media(max-width:820px){.wall{columns:2;column-gap:10px}.wall button{margin-bottom:10px}}
 #box{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0A0B18;color:#fff}
 #box img{position:absolute;inset:16px 16px 84px;width:calc(100% - 32px);height:calc(100% - 100px);object-fit:contain}
 #box div{position:absolute;inset:auto 0 14px;display:flex;justify-content:center;align-items:center;gap:14px}
-#box button{min-width:52px;height:52px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 18px Heebo,Arial,sans-serif;cursor:pointer;padding:0 16px}#box button:hover{background:#fff;color:#14152B}
+#box button{min-width:52px;height:52px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer;padding:0 16px}#box button:hover{background:#fff;color:#14152B}
 #num{min-width:76px;text-align:center}
 </style>
 <section id="art"><div class="in">
 <div class="two" style="align-items:end"><h2>The art of Avraham Guy</h2>
-<p style="font-size:20px">Rabbi Avraham Guy Barchil is also a painter and comics artist. His paintings draw on the Zohar, the Talmud and Kabbalah, and some of them hang on the synagogue walls.</p></div>
+<p style="font-size:1.25rem">Rabbi Avraham Guy Barchil is also a painter and comics artist. His paintings draw on the Zohar, the Talmud and Kabbalah, and some of them hang on the synagogue walls.</p></div>
 <div class="wall" id="wall"></div>
 <button class="btn" id="more" type="button">See all 21 works</button>
 <div class="extra">
@@ -262,10 +265,10 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 
 <style>
 .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:32px;margin-top:40px}
-.vids a{text-decoration:none;display:block}.vids h3{margin-top:16px;font-size:29px}.vids img{aspect-ratio:16/9;object-fit:cover}
+.vids a{text-decoration:none;display:block}.vids h3{margin-top:16px;font-size:1.8125rem}.vids img{aspect-ratio:16/9;object-fit:cover}
 .press{margin-top:32px}
 .press a{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 36px;padding:24px 0;border-top:2px solid var(--ink);text-decoration:none}
-.press h3{font-size:27px;margin-bottom:6px}.press b{color:var(--red)}.press a:hover h3{text-decoration:underline;text-underline-offset:5px}.press a:hover{color:inherit}
+.press h3{font-size:1.6875rem;margin-bottom:6px}.press b{color:var(--red)}.press a:hover h3{text-decoration:underline;text-underline-offset:5px}.press a:hover{color:inherit}
 @media(max-width:700px){.press a{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="watch"><div class="in">
@@ -288,7 +291,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 
 <style>
 #visit{background:var(--blue);color:#fff}#visit a:not(.btn):hover{color:#FFD98A}
-#visit address{font:500 clamp(28px,3.6vw,48px)/1.2 Ruhl,serif;margin:22px 0 30px}
+#visit address{font:500 clamp(1.75rem,3.6vw,3rem)/1.2 Ruhl,serif;margin:22px 0 30px}
 #visit .btn{background:var(--sun);color:var(--ink)}#visit .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#visit .btn:hover{background:#fff;color:var(--ink)}
 #donate{background:var(--sun);padding-block:64px}
 footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:26px var(--pad)}footer span{margin-inline-end:auto}
@@ -300,18 +303,51 @@ footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:26px var(--pad)}footer s
 <h2>Come visit</h2>
 <address>66 HaRav Yitzhak Yedidya Frenkel St.,<br>Florentin, Tel Aviv–Yafo</address>
 <div class="cta"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%99%D7%A6%D7%97%D7%A7%20%D7%99%D7%93%D7%99%D7%93%D7%99%D7%94%20%D7%A4%D7%A8%D7%A0%D7%A7%D7%9C%2066%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91">Get directions</a><a class="btn line wa" data-he="היי, יש לי שאלה על בני דוד" data-en="Hi, I have a question about Bnei David" href="https://wa.me/972587943647">Ask on WhatsApp</a></div>
-<p style="font-size:22px;margin-top:28px">Phone: <a href="tel:+972587943647" dir="ltr">058-794-3647</a></p>
+<p style="font-size:1.375rem;margin-top:28px">Phone: <a href="tel:+972587943647" dir="ltr">058-794-3647</a></p>
 </div>
 <img src="img/art12.webp" width="1116" height="776" loading="lazy" alt="Painting by Avraham Guy: six sages before an orange sun">
 </div></section>
 
 <section id="donate"><div class="in two">
-<div><h2>Keep the door open</h2><p style="font-size:20px;margin-top:14px">Your donation supports the Bnei David synagogue and community.</p></div>
-<div><a class="btn" style="font-size:22px;min-height:66px;padding-inline:48px" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate to Bnei David</a><p style="margin-top:12px">Payment opens on Grow’s checkout page.</p></div>
+<div><h2>Keep the door open</h2><p style="font-size:1.25rem;margin-top:14px">Your donation supports the Bnei David synagogue and community.</p></div>
+<div><a class="btn" style="font-size:1.375rem;min-height:66px;padding-inline:48px" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate to Bnei David</a><p style="margin-top:12px">Payment opens on Grow’s checkout page.</p></div>
 </div></section>
+</main>
 
-<footer><span>Bnei David community · Florentin, Tel Aviv</span><a href="https://www.facebook.com/bneydavid">Facebook</a><a href="https://www.instagram.com/avrahamguy.art/">Instagram</a><a href="#top">Back to top</a></footer>
-<div class="bar"><a class="btn wa" data-he="היי, ראיתי את האתר ואשמח לבוא. מתי כדאי?" data-en="Hi, I saw your website and would love to visit. When is a good time?" href="https://wa.me/972587943647">WhatsApp</a><a class="btn line" href="#visit">Find us</a><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div>
+<footer><span>Bnei David community · Florentin, Tel Aviv</span><a href="https://www.facebook.com/bneydavid">Facebook</a><a href="https://www.instagram.com/avrahamguy.art/">Instagram</a><button type="button" id="stmt">Accessibility statement</button><a href="#top">Back to top</a>
+<p class="by">Designed and built by <a href="https://avihaydigital.com/?lang=en"><strong>Avihay Aharony</strong></a><a href="https://avihaydigital.com/?lang=en">See the portfolio</a><a href="mailto:aviay138@gmail.com">Want a site like this? aviay138@gmail.com</a></p></footer>
+
+<style>
+footer button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:0;cursor:pointer}
+footer .by{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:16px;padding-top:18px;border-top:2px solid var(--ink)}footer .by a+a{margin-inline-start:18px}
+#a11y{position:fixed;z-index:30;inset-inline-end:16px;bottom:18px;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:var(--ink);color:#fff;padding:9px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+@media(max-width:700px){#a11y{bottom:92px}}
+.panel{border:0;padding:0;margin:auto;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#fff;color:var(--ink);box-shadow:0 20px 70px rgba(0,0,0,.45)}
+.panel::backdrop{background:rgba(15,18,40,.55)}.panel>div{padding:26px 24px}.panel h2{font-size:2.1rem;margin-bottom:18px}.panel h3{font-size:1.35rem;margin:20px 0 6px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.panel button{min-height:54px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:700 1.0625rem Heebo,Arial,sans-serif;cursor:pointer;padding:8px}
+.panel button:hover,.panel button[aria-pressed=true]{background:var(--ink);color:#fff}.panel .shut{width:100%;margin-top:10px;background:var(--sun)}.panel .shut:hover{color:#fff}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still{scroll-behavior:auto}
+html.links :is(main,footer,header) a{outline:3px solid var(--red);outline-offset:3px;text-decoration:underline!important}
+html.plain :is(.hand,figcaption,.day)::after,html.plain :is(.hand,figcaption){font-family:Heebo,Arial,sans-serif!important;font-size:1.25rem!important}html.plain :is(h1,h2,h3,time,address,.ask){font-family:Heebo,Arial,sans-serif!important}
+html.hc{--red:#FFE14D}html.hc :is(body,header,nav,main,section,footer,.bar,.day,.pic,.reel li,.tags li,.extra>div,.pan,.panel,#box){background:#000!important;color:#fff!important}
+html.hc :is(.day,.pic,.tags li,.extra>div,.reel li,.panel){outline:2px solid #fff;box-shadow:none}
+html.hc :is(h1,h2,h3,p,b,span,strong,small,time,li,address,figcaption){color:#fff!important}html.hc h1{background:none!important;animation:none}
+html.hc main a:not(.btn),html.hc footer a,html.hc footer a *,html.hc header a,html.hc footer button{color:#FFE14D!important}
+html.hc :is(.btn,.give,.panel button,.reel button,#a11y),html.hc :is(.btn,.give) *{background:#FFE14D!important;color:#000!important;box-shadow:none}html.hc .panel button[aria-pressed=true]{background:#fff!important}
+html.hc #burger{color:#fff}html.hc .day.now::after{background:#FFE14D;color:#000}
+</style>
+<button type="button" id="a11y" aria-label="Accessibility options" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2" fill="currentColor" stroke="none"/><path d="M4 8.5l8 1.5 8-1.5M12 10v5M12 15l-3.5 7M12 15l3.5 7"/></svg></button>
+<dialog class="panel" id="axp" aria-labelledby="axh"><div><h2 id="axh">Accessibility</h2>
+<div id="opts"><button type="button" data-z="1">Larger text</button><button type="button" data-z="-1">Smaller text</button><button type="button" data-c="hc" aria-pressed="false">High contrast</button><button type="button" data-c="still" aria-pressed="false">Stop motion</button><button type="button" data-c="links" aria-pressed="false">Highlight links</button><button type="button" data-c="plain" aria-pressed="false">Readable font</button><button type="button" id="axr">Reset</button><button type="button" id="ax2">Statement</button></div>
+<p role="status" id="axs" style="margin-top:12px;min-height:1.6em"></p><button type="button" class="shut">Close</button></div></dialog>
+<dialog class="panel" id="axd" aria-labelledby="axdh"><div><h2 id="axdh">Accessibility statement</h2>
+<p>We want everyone to be able to use this site and to visit us. It was built with the aim of meeting the WCAG 2.1 guidelines at level AA, the basis of Israeli Standard 5568.</p>
+<h3>On the site</h3><p>Full keyboard navigation, image descriptions, screen reader support, and a menu for larger text, high contrast, stopping motion, highlighting links and a readable font.</p>
+<h3>At the synagogue</h3><p>There is wheelchair access. For special arrangements, please contact us before you come.</p>
+<h3>Known limits</h3><p>The videos, articles and payment page are on other websites, and we don’t control their accessibility.</p>
+<h3>Found a problem?</h3><p>Tell us and we’ll do our best to fix it: <a href="tel:+972587943647" dir="ltr">058-794-3647</a></p><p style="margin-top:14px">Updated December 23, 2026</p><button type="button" class="shut">Close</button></div></dialog>
+<div class="bar" role="region" aria-label="Quick actions"><a class="btn wa" data-he="היי, ראיתי את האתר ואשמח לבוא. מתי כדאי?" data-en="Hi, I saw your website and would love to visit. When is a good time?" href="https://wa.me/972587943647">WhatsApp</a><a class="btn line" href="#visit">Find us</a><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div>
 
 <script>
 {
@@ -358,6 +394,25 @@ $('more').onclick=()=>{$('wall').classList.add('all');$('more').hidden=true;$('m
 const menu=o=>{$('nav').classList.toggle('show',o);$('burger').setAttribute('aria-expanded',o)};
 $('burger').onclick=()=>menu(!$('nav').classList.contains('show'));
 $('nav').onclick=()=>menu(false);
+/* נגישות / accessibility */
+const Z=[100,115,130,150], ax={z:0,c:[]};
+try{const v=JSON.parse(localStorage.getItem('bd-a11y')||'{}');if(Z[v.z])ax.z=v.z;if(Array.isArray(v.c))ax.c=v.c}catch{}
+function access(say){
+  root.style.fontSize=ax.z?Z[ax.z]+'%':'';
+  document.querySelectorAll('[data-c]').forEach(b=>{const on=ax.c.includes(b.dataset.c);root.classList.toggle(b.dataset.c,on);b.setAttribute('aria-pressed',on)});
+  if(say)$('axs').textContent=(root.lang==='he'?'גודל טקסט: ':'Text size: ')+Z[ax.z]+'%';
+  try{localStorage.setItem('bd-a11y',JSON.stringify(ax))}catch{}
+}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.z)ax.z=Math.min(Z.length-1,Math.max(0,ax.z+ +b.dataset.z));
+  else if(b.dataset.c)ax.c=ax.c.includes(b.dataset.c)?ax.c.filter(x=>x!==b.dataset.c):[...ax.c,b.dataset.c];
+  else if(b.id==='axr'){ax.z=0;ax.c=[]}
+  else{$('axp').close();$('axd').showModal();return}
+  access(true)};
+$('a11y').onclick=()=>$('axp').showModal();$('stmt').onclick=()=>$('axd').showModal();
+document.querySelectorAll('.panel').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.shut'))d.close()});
+$('nav').onkeydown=$('burger').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('burger').focus()}};
+access();
 times(); wall();
 }
 </script>
