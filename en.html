@@ -418,7 +418,9 @@ times(); wall();
 </script>
 <script>
 (() => {
-  if (location.hostname !== 'bneidavid.avihaydigital.com' ||
+  const bneiDavidPage = location.hostname === 'aviay138.github.io' &&
+    ['/bnei-david/', '/bnei-david/index.html', '/bnei-david/en.html'].includes(location.pathname);
+  if (!bneiDavidPage ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
   fetch('https://bnei-david-florentin.goatcounter.com/count?p=%2F', {
     mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
