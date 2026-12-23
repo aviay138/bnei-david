@@ -22,6 +22,7 @@
 <meta name="author" content="Avihay Aharony">
 <meta name="theme-color" content="#F6EFDE">
 <style>
+@font-face{font-family:Dfus;font-weight:400 900;size-adjust:112%;src:url(fonts/bnei-dfus.woff2);font-display:swap}
 @font-face{font-family:Ruhl;font-weight:500;src:url(fonts/ruhl-he-500.woff2);unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F;font-display:swap}
 @font-face{font-family:Ruhl;font-weight:500;src:url(fonts/ruhl-la-500.woff2);unicode-range:U+0000-024F,U+2000-206F;font-display:swap}
 @font-face{font-family:Ruhl;font-weight:900;src:url(fonts/ruhl-he-900.woff2);unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F;font-display:swap}
@@ -40,8 +41,8 @@ a{color:inherit;text-underline-offset:4px}a:hover{color:var(--red)}
 :focus-visible{outline:3px solid #fff!important;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)!important}
 .skip{position:fixed;top:-90px;inset-inline-start:16px;z-index:60;background:var(--ink);color:#fff;font-weight:700;padding:14px 24px}.skip:focus{top:12px;color:#fff}
 img{display:block;width:100%;height:auto}
-h2{margin:0;font:900 clamp(2.625rem,6vw,5.25rem)/1.02 Ruhl,serif;text-wrap:balance}
-h3{margin:0;font:900 2rem/1.12 Ruhl,serif;text-wrap:balance}
+h2{margin:0;font:900 clamp(2.625rem,6vw,5.25rem)/1.02 Dfus,Ruhl,serif;text-wrap:balance}
+h3{margin:0;font:900 2rem/1.12 Dfus,Ruhl,serif;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 section{padding:clamp(60px,7vw,100px) var(--pad)}
 .in{max-width:1280px;margin-inline:auto}
@@ -125,12 +126,12 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 .week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:42px}
 .day{position:relative;background:#FFF9EA;color:var(--ink);padding:30px 26px 22px;transform:rotate(var(--r));display:flex;flex-direction:column;gap:8px}
 .day>b{font-size:1.1875rem;color:var(--red)}.day h3{font-size:2.125rem}
-.day time,.daily time{font:900 3.75rem/1 Ruhl,serif;font-variant-numeric:lining-nums}
+.day time,.daily time{font:900 3.75rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums}
 .day .go{margin-top:auto;color:var(--ink)}#times .day a.go:hover{color:var(--red)}
 .day.now{background:var(--sun)}.day.now>b{color:var(--ink)}
 .day.now::after{content:"Today";position:absolute;top:-17px;inset-inline-end:20px;background:var(--red);color:#fff;font:1.8125rem/1 Hand,cursive;padding:7px 16px 5px;transform:rotate(3deg)}
 .daily{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;margin-top:44px;padding-top:30px;border-top:2px solid #fff}
-.daily time,.daily .ask{display:block;font-size:2.875rem;margin-bottom:6px}.daily .ask{font:900 2.125rem/2.875rem Ruhl,serif}
+.daily time,.daily .ask{display:block;font-size:2.875rem;margin-bottom:6px}.daily .ask{font:900 2.125rem/2.875rem Dfus,Ruhl,serif}
 @media(max-width:900px){.week{grid-template-columns:minmax(0,1fr);gap:34px}.daily{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="times"><div class="in">
@@ -225,7 +226,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 <div class="reel" data-reel="album" style="margin-top:56px"></div>
 </div></section>
 
-<section style="background:var(--ink);color:#fff;padding-block:40px"><div class="in" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px"><p style="font:900 clamp(1.75rem,3.4vw,2.75rem)/1.1 Ruhl,serif">Love this place? Help it carry on.</p><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div></section>
+<section style="background:var(--ink);color:#fff;padding-block:40px"><div class="in" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px"><p style="font:900 clamp(1.75rem,3.4vw,2.75rem)/1.1 Dfus,Ruhl,serif">Love this place? Help it carry on.</p><a class="btn" style="background:var(--sun);color:var(--ink)" href="https://pay.grow.link/e701d519f91020ea5d21258ec2175eb3-MjI5MzIzMQ">Donate</a></div></section>
 
 <section id="groups"><div class="in two">
 <figure class="pic" style="--r:-1.4deg;--t:rgba(15,95,158,.7)"><img src="img/group.webp" width="1050" height="782" loading="lazy" alt="A group of visitors beside the blue bimah"></figure>
@@ -291,7 +292,7 @@ html[lang=en] #top .brush{animation-name:paint2}@keyframes paint2{from{clip-path
 
 <style>
 #visit{background:var(--blue);color:#fff}#visit a:not(.btn):hover{color:#FFD98A}
-#visit address{font:500 clamp(1.75rem,3.6vw,3rem)/1.2 Ruhl,serif;margin:22px 0 30px}
+#visit address{font:500 clamp(1.75rem,3.6vw,3rem)/1.2 Dfus,Ruhl,serif;margin:22px 0 30px}
 #visit .btn{background:var(--sun);color:var(--ink)}#visit .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}#visit .btn:hover{background:#fff;color:var(--ink)}
 #donate{background:var(--sun);padding-block:64px}
 footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:26px var(--pad)}footer span{margin-inline-end:auto}
