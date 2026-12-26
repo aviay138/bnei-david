@@ -59,7 +59,7 @@ BOOKS = [
          en=('Talsam', 'A graphic novella by Avraham Guy, based on one of the visions Rabbi Chaim Vital recorded in his Book of Visions (Sefer HaChezyonot)', 'HaMaavar Publishing'),
          desc=dict(he='חלום בלהות שחלם רבי חיים ויטל על אבן אחת שנהפכה למפלצת מצמררת שבאה להילחם איתו...</p><p class="desc">חלום זה משקף את מלחמות הס״מ וגונדא (פמליה) דיליה (שלו) יחד עם כוח הקדושה, שכל אחד מנסה להכניע את שכנגדו, וכמה חלומות מסוג זה מצויים בספר ״החזיונות״ של רבי חיים ויטל זצ״ל.</p><p class="desc">חזיון הטאלסאם נמצא בספר החזיונות, דף קס״ז, אות מ״ד.',
                    en='A nightmare dreamed by Rabbi Chaim Vital, about a stone that turned into a chilling monster and came to fight him...</p><p class="desc">The dream reflects the wars of Samael and his host with the power of holiness, each trying to subdue the other. Several dreams of this kind appear in Rabbi Chaim Vital’s Book of Visions.</p><p class="desc">The vision of the Talsam is found in the Book of Visions, page 167, section 44.')),
-    dict(id='arka', price=100, img=('book-arka.webp', 1056, 1500),
+    dict(id='arka', price=150, img=('book-arka.webp', 1056, 1500),
          more=[('book-arka-1.webp', 953, 1400, 'האיש מתעורר בארץ ארקא, מוקף בדמויות שקוראות לו אבא', 'The man wakes in the land of Arka, surrounded by figures who call him father'),
                ('book-arka-2.webp', 944, 1400, 'האיש נמלט אל ההר', 'The man flees to the mountain'),
                ('book-arka-3.webp', 908, 1400, 'עמוד קומיקס: הגעת לארץ ארקא', 'A comic page: “You have reached the land of Arka”'),
