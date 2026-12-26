@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html class="grid" lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,6 +19,7 @@
 <link rel="icon" type="image/png" href="img/icon-48.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="author" content="Avihay Aharony">
 <meta name="theme-color" content="#F8F6F0">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:Dfus;font-weight:400 900;size-adjust:112%;src:url(fonts/bnei-dfus.woff2);font-display:swap}
 @font-face{font-family:Ruhl;font-weight:500;src:url(fonts/ruhl-he-500.woff2);unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F;font-display:swap}
@@ -113,11 +114,59 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 #zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#081022}
 #zoom img{position:absolute;inset:16px 16px 84px;width:calc(100% - 32px);height:calc(100% - 100px);object-fit:contain}
 #zoom button{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer}#zoom button:hover{background:#fff;color:#0D1830}
+/* כל הספרים / all books */
+.cat{margin:44px 0 0;padding:0;list-style:none;display:grid}
+.cat a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);height:100%}.cat a:hover{color:var(--ink)}
+.cat img{filter:drop-shadow(0 8px 12px rgba(18,33,63,.34));transition:transform .25s}
+.cat .tag{position:absolute;background:var(--red);color:#fff;font:1.375rem/1 Hand,cursive;padding:6px 12px 4px;transform:rotate(-4deg);z-index:2}
+.cat li{position:relative}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:64px;padding-top:26px;border-top:2px solid var(--ink)}
+.js .book:not(.on){display:none}.js .books{gap:0}
+html:not(.js) .pager,html:not(.js) .back{display:none}
+.grid .cat{grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 34px}
+.grid .cat img{aspect-ratio:5/7;object-fit:contain;object-position:50% 100%}
+.grid .cat a:hover img{transform:translateY(-8px) rotate(-1.2deg)}
+.grid .cat b{font:900 1.625rem/1.12 Dfus,Ruhl,serif;margin-top:20px;text-wrap:balance}
+.grid .cat i{font:900 1.875rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;color:var(--red);margin-top:auto;padding-top:10px}
+.grid .cat .tag{top:16px;inset-inline-start:-6px}
+.grid:not(.one) :is(.books,.back,.pager){display:none}.grid.one :is(.cat,#shop h1,#shop .lead){display:none}
+.grid.one .books{margin-top:44px}.grid.one #shop{padding-top:34px}
+html:not(.js) .books{display:grid!important}
+.shelf .cat{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-top:24px}
+.shelf .cat li{padding:0 11px 74px}
+.shelf .cat li::after{content:"";position:absolute;inset:auto 0 44px;height:30px;background:linear-gradient(#6CCBEE 0 9px,#2E93BF 9px);box-shadow:0 12px 14px -6px rgba(18,33,63,.35)}
+@media(min-width:901px){.shelf .cat{overflow-x:clip}.shelf .cat li:last-child::after{inset-inline-end:-100vw}}
+.shelf .cat a{justify-content:flex-end}
+.shelf .cat img{position:relative;z-index:1;width:auto;max-width:100%;max-height:250px;margin-inline:auto;transform-origin:50% 100%}
+.shelf .cat a:hover img{transform:translateY(-12px)}.shelf .cat a[aria-current] img{transform:translateY(-20px) scale(1.07)}
+.shelf .cat b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.shelf .cat i{position:absolute;z-index:2;bottom:34px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--sun);font:900 1.375rem/1 Dfus,Ruhl,serif;padding:7px 13px 6px;box-shadow:0 3px 6px rgba(18,33,63,.3)}
+.shelf .cat a[aria-current] i{background:var(--red);color:#fff}
+.shelf .cat .tag{bottom:88px;inset-inline-start:0}
+.shelf .back{display:none}.shelf .books{margin-top:44px;scroll-margin-top:96px}
+.shelf #shop h1{font-size:clamp(3.25rem,7vw,5.5rem)}.shelf #shop .lead{margin-top:10px}
+@media(max-width:900px){.grid .cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.grid .cat b{font-size:1.3125rem;margin-top:14px}.grid .cat i{font-size:1.5rem}
+.shelf .cat{grid-template-columns:none;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:30px var(--pad) 0;scroll-snap-type:x proximity}.shelf .cat li{scroll-snap-align:center;padding-top:26px}.shelf .cat img{max-height:165px}}
+@media(max-width:480px){.pager .btn{padding:10px 14px;font-size:1rem}}
 .empty{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;border:2px dashed var(--ink)}
 .how{background:var(--sun)}
 @media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="shop"><div class="in"><h1>The shop</h1><p class="lead">Illustrated books, straight from Bnei David in Florentin.</p>
+<section id="shop"><div class="in"><h1>The shop</h1><p class="lead">Illustrated books, straight from Bnei David in Florentin. Pick a book to look inside.</p>
+<ul class="cat" aria-label="All books">
+<li><a href="#tzinorot"><img src="img/book-esther.webp?v=2" width="815" height="1490" alt=""><b>The Scroll of Pipes</b><i>₪200</i></a></li>
+<li><a href="#bereshit"><img src="img/book-bereshit.webp?v=2" width="1153" height="1500" alt=""><b>Ma’aseh Bereshit</b><i>₪200</i></a></li>
+<li><a href="#yetzurim"><img src="img/book-yetzurim.webp?v=2" width="1076" height="1500" alt=""><b>Creatures of the Seven Lands</b><i>₪100</i></a></li>
+<li><a href="#metzoraim"><img src="img/book-metzoraim.webp?v=2" width="1057" height="1500" alt=""><b>The Tale of the Lepers</b><i>₪150</i></a></li>
+<li><a href="#talsam"><img src="img/book-talsam.webp?v=2" width="1057" height="1500" alt=""><b>Talsam</b><i>₪150</i></a></li>
+<li><a href="#arka"><img src="img/book-arka.webp?v=2" width="1056" height="1500" alt=""><b>The Fall to the Land of Arka</b><i>₪150</i></a></li>
+<li><a href="#raba"><img src="img/book-raba.webp?v=2" width="1048" height="1500" alt=""><b>The Tale of Rabbah bar bar Hana</b><i>₪100</i></a></li>
+<li><a href="#rashbi"><img src="img/book-rashbi.webp?v=2" width="1182" height="1500" alt=""><b>The Tale of Rabbi Shimon in the Cave</b><i>₪150</i></a></li>
+<li><a href="#mazik"><img src="img/book-mazik.webp?v=2" width="1057" height="1500" alt=""><b>The Demon in Abaye’s Study Hall</b><i>₪100</i></a></li>
+<li><a href="#tzelem"><span class="tag">Last copies</span><img src="img/book-tzelem.webp?v=2" width="1039" height="1500" alt=""><b>HaTzelem</b><i>₪200</i></a></li>
+<li><a href="#haggadah"><img src="img/book-haggadah.webp?v=2" width="1108" height="1500" alt=""><b>Passover Haggadah</b><i>₪100</i></a></li>
+</ul>
+<a class="btn line back" id="all" href="shop-en.html">All books</a>
 <ul class="books">
 <li class="book" id="tzinorot"><div class="layer"><div class="scrap" style="background:var(--blue);width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg"><button type="button" class="z" aria-label="Enlarge: Cover of The Scroll of Pipes"><img src="img/book-esther.webp?v=2" width="815" height="1490" alt="Cover of The Scroll of Pipes"></button></figure></div>
 <div><h2>The Scroll of Pipes</h2><p class="sub">The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)</p><p class="pub">HaMaavar Publishing</p><p class="price">₪200</p><a class="btn wa" data-he="היי, אשמח להזמין את הספר ״מגילת הצינורות״" data-en="Hi, I’d like to order the book “The Scroll of Pipes”" href="https://wa.me/972587943647">Order on WhatsApp</a><div class="peek"><p class="hand">A look inside</p><ul><li><button type="button" class="z" aria-label="Enlarge: The opening page, above a palace of pipes"><img src="img/book-esther-1.webp?v=2" width="933" height="1400" loading="lazy" alt="The opening page, above a palace of pipes"></button></li><li><button type="button" class="z" aria-label="Enlarge: A page of verses with two palace paintings"><img src="img/book-esther-2.webp?v=2" width="790" height="978" loading="lazy" alt="A page of verses with two palace paintings"></button></li><li><button type="button" class="z" aria-label="Enlarge: A spread of the scroll text with paintings below"><img src="img/book-esther-3.webp?v=2" width="1077" height="1400" loading="lazy" alt="A spread of the scroll text with paintings below"></button></li><li><button type="button" class="z" aria-label="Enlarge: A spread of full-page paintings"><img src="img/book-esther-4.webp?v=2" width="1240" height="1230" loading="lazy" alt="A spread of full-page paintings"></button></li></ul></div></div></li>
@@ -141,7 +190,8 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 <div><h2>HaTzelem</h2><p class="sub">The Image: a Jewish graphic novella by Avraham Guy, almost without words</p><p class="desc">A square world in black and white, where square people live by the religion of manners. Generation after generation they raise their children on the same mistake, that nothing exists outside the square, until everyone is enslaved to the logic of the human mind.</p><p class="last">Last copies</p><p class="price">₪200</p><a class="btn wa" data-he="היי, אשמח להזמין את הספר ״הצֶּלֶם״" data-en="Hi, I’d like to order the book “HaTzelem”" href="https://wa.me/972587943647">Order on WhatsApp</a><div class="peek"><p class="hand">A look inside</p><ul><li><button type="button" class="z" aria-label="Enlarge: The title page: The Book of the Tzelem"><img src="img/book-tzelem-1.webp?v=2" width="960" height="1400" loading="lazy" alt="The title page: The Book of the Tzelem"></button></li><li><button type="button" class="z" aria-label="Enlarge: Square people, and bicycles with square wheels"><img src="img/book-tzelem-2.webp?v=2" width="933" height="1400" loading="lazy" alt="Square people, and bicycles with square wheels"></button></li><li><button type="button" class="z" aria-label="Enlarge: A square figure, and a speech bubble: “It is yellow and round”"><img src="img/book-tzelem-3.webp?v=2" width="949" height="1400" loading="lazy" alt="A square figure, and a speech bubble: “It is yellow and round”"></button></li><li><button type="button" class="z" aria-label="Enlarge: A motorcyclist on square wheels in the city"><img src="img/book-tzelem-4.webp?v=2" width="936" height="1400" loading="lazy" alt="A motorcyclist on square wheels in the city"></button></li><li><button type="button" class="z" aria-label="Enlarge: Children in the street, and a child at the door of first grade"><img src="img/book-tzelem-5.webp?v=2" width="930" height="1370" loading="lazy" alt="Children in the street, and a child at the door of first grade"></button></li><li><button type="button" class="z" aria-label="Enlarge: A figure sitting and reading"><img src="img/book-tzelem-6.webp?v=2" width="948" height="1400" loading="lazy" alt="A figure sitting and reading"></button></li><li><button type="button" class="z" aria-label="Enlarge: A figure bent over in a dark room"><img src="img/book-tzelem-7.webp?v=2" width="933" height="1400" loading="lazy" alt="A figure bent over in a dark room"></button></li><li><button type="button" class="z" aria-label="Enlarge: A rainbow of straight lines in black and white"><img src="img/book-tzelem-8.webp?v=2" width="927" height="1400" loading="lazy" alt="A rainbow of straight lines in black and white"></button></li></ul></div></div></li>
 <li class="book" id="haggadah"><div class="layer"><div class="scrap" style="background:var(--red);width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg"><button type="button" class="z" aria-label="Enlarge: Cover of Passover Haggadah"><img src="img/book-haggadah.webp?v=2" width="1108" height="1500" alt="Cover of Passover Haggadah"></button></figure></div>
 <div><h2>Passover Haggadah</h2><p class="sub">Drawn entirely in pencil by Avraham Guy, with Kabbalistic commentary</p><p class="pub">HaMaavar Publishing</p><p class="desc">The commentary is by the Kabbalist Rabbi Yaakov Koppel Lifshitz of Mezeritch, author of Sha’arei Gan Eden (The Gates of the Garden of Eden).</p><p class="price">₪100</p><a class="btn wa" data-he="היי, אשמח להזמין את הספר ״הגדה של פסח״" data-en="Hi, I’d like to order the book “Passover Haggadah”" href="https://wa.me/972587943647">Order on WhatsApp</a><div class="peek"><p class="hand">A look inside</p><ul><li><button type="button" class="z" aria-label="Enlarge: Kadesh, with the intentions for the first cup"><img src="img/book-haggadah-1.webp?v=2" width="982" height="1400" loading="lazy" alt="Kadesh, with the intentions for the first cup"></button></li><li><button type="button" class="z" aria-label="Enlarge: Maggid: Ha Lachma Anya"><img src="img/book-haggadah-2.webp?v=2" width="953" height="1400" loading="lazy" alt="Maggid: Ha Lachma Anya"></button></li><li><button type="button" class="z" aria-label="Enlarge: Avadim Hayinu: We were slaves to Pharaoh in Egypt"><img src="img/book-haggadah-3.webp?v=2" width="900" height="1360" loading="lazy" alt="Avadim Hayinu: We were slaves to Pharaoh in Egypt"></button></li><li><button type="button" class="z" aria-label="Enlarge: The continuation of Avadim Hayinu"><img src="img/book-haggadah-4.webp?v=2" width="930" height="1370" loading="lazy" alt="The continuation of Avadim Hayinu"></button></li><li><button type="button" class="z" aria-label="Enlarge: The Four Sons, set against the four cups and the four worlds"><img src="img/book-haggadah-5.webp?v=2" width="931" height="1400" loading="lazy" alt="The Four Sons, set against the four cups and the four worlds"></button></li><li><button type="button" class="z" aria-label="Enlarge: Baruch Shomer Havtachato"><img src="img/book-haggadah-6.webp?v=2" width="880" height="1330" loading="lazy" alt="Baruch Shomer Havtachato"></button></li><li><button type="button" class="z" aria-label="Enlarge: Vehi She’amda"><img src="img/book-haggadah-7.webp?v=2" width="920" height="1390" loading="lazy" alt="Vehi She’amda"></button></li></ul></div></div></li>
-</ul></div></section>
+</ul>
+<div class="pager"><a class="btn line" id="prev" href="#">Previous book</a><a class="btn line" id="next" href="#">Next book</a></div></div></section>
 <section id="author" style="padding-top:0"><div class="in two" style="align-items:start"><h2>About Avraham Guy</h2><p>The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.</p></div></section>
 <section class="how t b" style="--tear:url(img/tear-paper.svg);--flip:1"><div class="in two"><h2>How do I order?</h2><p style="font-size:1.25rem">Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.</p></div></section>
 </main>
@@ -189,6 +239,22 @@ document.querySelectorAll('.wa').forEach(a=>a.href+='?text='+encodeURIComponent(
 /* הגדלת תמונה / enlarge */
 document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),o=$('zoom').querySelector('img');o.src=i.src;o.alt=i.alt;$('zoom').showModal()});
 $('zoom').onclick=()=>$('zoom').close();
+/* בחירת ספר / choosing a book */
+const books=[...document.querySelectorAll('.book')],cat=document.querySelector('.cat');let from=0;
+function pick(first){
+  const grid=root.classList.contains('grid');let i=books.findIndex(b=>b.id===location.hash.slice(1));const asked=i>=0;
+  if(!asked&&!grid)i=0;
+  if(asked&&grid&&!root.classList.contains('one'))from=scrollY;
+  root.classList.toggle('one',grid&&asked);
+  books.forEach((b,n)=>b.classList.toggle('on',n===i));
+  cat.querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const at=(i+books.length)%books.length;
+  $('prev').href='#'+books[(at+books.length-1)%books.length].id;$('next').href='#'+books[(at+1)%books.length].id;
+  if(asked)scrollTo({top:grid?0:document.querySelector('.books').getBoundingClientRect().top+scrollY-96,behavior:grid?'instant':'smooth'});
+  else if(!first)scrollTo({top:from,behavior:'instant'});
+}
+$('all').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);pick()};
+addEventListener('hashchange',()=>pick());addEventListener('popstate',()=>pick());pick(true);
 /* תפריט / menu */
 const menu=o=>{$('nav').classList.toggle('show',o);$('burger').setAttribute('aria-expanded',o)};
 $('burger').onclick=()=>menu(!$('nav').classList.contains('show'));
