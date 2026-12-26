@@ -155,7 +155,7 @@ $('zoom').onclick=()=>$('zoom').close();
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
 def zoom(f, w, h, alt, t, lazy=' loading="lazy"'):
-    return f'<button type="button" class="z" aria-label="{t["zoom"]}: {alt}"><img src="img/{f}" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
+    return f'<button type="button" class="z" aria-label="{t["zoom"]}: {alt}"><img src="img/{f}?v=2" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
 def peek(b, l, t):
     if not b.get('more'): return ''
     lis = ''.join('<li>'+zoom(f, w, h, he if l == 'he' else en, t)+'</li>' for f, w, h, he, en in b['more'])
@@ -202,7 +202,7 @@ for l, t in TXT.items():
 <section id="author" style="padding-top:0"><div class="in two" style="align-items:start"><h2>{t["about"]}</h2><p>{t["bio"]}</p></div></section>
 <section class="how t b" style="--tear:url(img/tear-paper.svg);--flip:1"><div class="in two"><h2>{t["how"]}</h2><p style="font-size:1.25rem">{t["steps"]}</p></div></section>
 </main>
-<dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}" alt=""><button type="button">{t["close"]}</button></dialog>
+<dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}?v=2" alt=""><button type="button">{t["close"]}</button></dialog>
 '''
     page = head+header+'\n'+main+foot+'\n'+tail+f"<script>\n{{\nconst $=i=>document.getElementById(i), root=document.documentElement;\n{js}\n{ZOOM}{menu}}}\n</script>\n</body>\n</html>\n"
     (ROOT/t['out']).write_text(page, 'utf8'); print(t['out'], len(page))
