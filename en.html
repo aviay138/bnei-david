@@ -155,25 +155,32 @@ h1,.say,.stage{grid-area:auto}.stage{aspect-ratio:1/1.2;width:min(100%,520px);ma
 .day .go{margin-top:auto;color:var(--ink)}#times .day a.go:hover{color:var(--red)}
 .day.now{--bg:var(--sun)}.day.now>b{color:var(--ink)}
 .day.now::after{content:"Today";position:absolute;top:-17px;inset-inline-end:20px;background:var(--red);color:#fff;font:1.8125rem/1 Hand,cursive;padding:7px 16px 5px;transform:rotate(3deg)}
-.daily{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;margin-top:44px;padding-top:30px;border-top:2px solid var(--ink)}
-.daily time,.daily .ask{display:block;font-size:2.875rem;margin-bottom:6px}.daily .ask{font:900 2.125rem/2.875rem Dfus,Ruhl,serif}
+.shab{font-size:clamp(2.125rem,4vw,3rem);margin-top:58px}.shab+.week{margin-top:28px}.day time.near{font-size:2.125rem;line-height:3.75rem;white-space:nowrap}.day span{display:block;font-weight:700;margin-top:6px}
+.daily{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px;margin-top:44px;padding-top:30px;border-top:2px solid var(--ink)}
+.daily time{display:block;font-size:2.875rem;margin-bottom:6px}
 @media(max-width:1200px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.week{grid-template-columns:minmax(0,1fr);gap:34px}.daily{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="times" class="t b" style="--tear:url(img/tear-blue.svg)"><div class="in">
 <h2>This week at Bnei David</h2>
-<p id="when" style="font-size:1.3125rem;margin-top:14px;max-width:46em">Four regular gatherings a week, with prayer and study every day.</p>
+<p id="when" style="font-size:1.3125rem;margin-top:14px;max-width:46em">Four regular gatherings a week, prayer and study every day, and Shabbat with song and joy.</p>
 <div class="week">
 <div class="day" data-d="1" style="--r:-1deg"><b>Monday</b><h3>Happy Monday</h3><time>08:00</time><p>Shacharit, the morning prayer, with instruments and joy. Bring an instrument!</p><a class="go wa" data-he="היי, אשמח להצטרף לתפילה של יום שני השמח" data-en="Hi, I’d love to join the Happy Monday prayer" href="https://wa.me/972587943647">I’m coming</a></div>
 <div class="day" data-d="2" style="--r:.7deg"><b>Tuesday</b><h3>Heichal HaNigun</h3><time>20:00</time><p>The Hall of Melody: friends playing music and singing niggunim together. Everyone is welcome, with or without an instrument.</p><a class="go wa" data-he="היי, אשמח להצטרף להיכל הניגון ביום שלישי" data-en="Hi, I’d love to join Heichal HaNigun on Tuesday" href="https://wa.me/972587943647">Join the music</a></div>
 <div class="day" data-d="3" style="--r:.8deg"><b>Wednesday</b><h3>Music class with Amos Yifrach</h3><time>20:00</time><p>Playing the oud and learning piyutim, Jewish liturgical songs.</p><a class="go wa" data-he="היי, אשמח להצטרף לשיעור הנגינה ביום רביעי" data-en="Hi, I’d love to join the Wednesday music class" href="https://wa.me/972587943647">Join the class</a></div>
 <div class="day" data-d="4" style="--r:-.6deg"><b>Thursday</b><h3>Or HaChaim study and song</h3><time>20:00</time><p>Study of the Or HaChaim, then melodies into the night.</p><a class="go wa" data-he="היי, אשמח להצטרף ללימוד ולניגונים ביום חמישי" data-en="Hi, I’d love to join the Thursday study and song" href="https://wa.me/972587943647">Join the evening</a></div>
 </div>
+<h3 class="shab" id="shabbat">Shabbat at Bnei David</h3>
+<div class="week">
+<div class="day" data-d="5" style="--r:-0.8deg"><b>Friday evening</b><h3>Kabbalat Shabbat</h3><time class="near">Near sunset</time><p>Mincha near sunset, then we welcome Shabbat with singing, joy and community. <span id="fri"></span></p><a class="go wa" data-he="היי, אשמח להצטרף לקבלת שבת" data-en="Hi, I’d love to join Kabbalat Shabbat" href="https://wa.me/972587943647">Join us on Friday</a></div>
+<div class="day" data-d="6" style="--r:0.7deg"><b>Shabbat morning</b><h3>Shacharit</h3><time>09:00</time><p>The morning prayer, every Shabbat, with Pesukei DeZimra sung with joy.</p><a class="go wa" data-he="היי, אשמח להצטרף לתפילת שחרית בשבת" data-en="Hi, I’d love to join the Shabbat morning prayer" href="https://wa.me/972587943647">Join the morning</a></div>
+<div class="day" data-d="6" style="--r:-0.6deg"><b>Shabbat afternoon</b><h3>Shabbat Mincha</h3><time id="satmincha"></time><p>Half an hour before sunset. <span id="sat"></span></p><a class="go wa" data-he="היי, אשמח להצטרף למנחה של שבת" data-en="Hi, I’d love to join Mincha on Shabbat" href="https://wa.me/972587943647">Join for Mincha</a></div>
+<div class="day" data-d="6" style="--r:0.9deg"><b>As Shabbat ends</b><h3>Third meal and Havdalah</h3><time class="near">After Mincha</time><p>Seudah Shlishit at the synagogue, then Havdalah together when Shabbat ends.</p><a class="go wa" data-he="היי, אשמח להצטרף לסעודה שלישית ולהבדלה" data-en="Hi, I’d love to join Seudah Shlishit and Havdalah" href="https://wa.me/972587943647">Join us</a></div>
+</div>
 <div class="daily">
 <div><time>18:00</time><strong>Gemara class</strong><br>Every day, with Rabbi Yechezkel Shulevitz</div>
 <div><time>19:00</time><strong>Arvit, evening prayer</strong><br>Every day</div>
 <div><time id="mincha"></time><strong>Mincha, afternoon prayer</strong><br>Weekdays, 20 minutes before sunset</div>
-<div><span class="ask">Shabbat</span><a class="wa" data-he="היי, מה זמני התפילות בשבת הקרובה?" data-en="Hi, what are the prayer times this Shabbat?" href="https://wa.me/972587943647">Ask us about times</a></div>
 </div>
 <p style="margin-top:32px">Prayers usually follow the Edot HaMizrach (Mizrahi) tradition, depending on the cantor. Please confirm times before visiting.</p>
 </div></section>
@@ -372,7 +379,7 @@ footer .by{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:1
 .panel button:hover,.panel button[aria-pressed=true]{background:var(--ink);color:#fff}.panel .shut{width:100%;margin-top:10px;background:var(--sun)}.panel .shut:hover{color:#fff}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still{scroll-behavior:auto}
 html.links :is(main,footer,header) a{outline:3px solid var(--red);outline-offset:3px;text-decoration:underline!important}
-html.plain :is(.hand,figcaption,.day)::after,html.plain :is(.hand,figcaption){font-family:Heebo,Arial,sans-serif!important;font-size:1.25rem!important}html.plain :is(h1,h2,h3,time,address,.ask){font-family:Heebo,Arial,sans-serif!important}
+html.plain :is(.hand,figcaption,.day)::after,html.plain :is(.hand,figcaption){font-family:Heebo,Arial,sans-serif!important;font-size:1.25rem!important}html.plain :is(h1,h2,h3,time,address){font-family:Heebo,Arial,sans-serif!important}
 html.hc{--red:#FFE14D}html.hc :is(body,header,nav,main,section,footer,.bar,.day,.pic,.reel li,.tags li,.extra>div,.pan,.panel,#box){background:#000!important;color:#fff!important}
 html.hc :is(.day,.pic,.tags li,.extra>div,.reel li,.panel){outline:2px solid #fff;box-shadow:none}
 html.hc :is(h1,h2,h3,p,b,span,strong,small,time,li,address,figcaption){color:#fff!important}html.hc h1{background:none!important;animation:none}
@@ -411,8 +418,16 @@ function times(){
   const [y,m,dd]=new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date()).split('-').map(Number);
   let d=new Date(Date.UTC(y,m-1,dd,12));
   document.querySelectorAll('.day').forEach(c=>c.classList.toggle('now',+c.dataset.d===d.getUTCDay()));
+  const hm=x=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(x), he=root.lang==='he';
+  /* שישי ושבת הקרובים / the coming Friday and Shabbat */
+  const next=w=>new Date(+d+(w-d.getUTCDay()+7)%7*864e5);
+  const fri=next(5);let sat=next(6);if(Date.now()>+sunset(sat)+36e5){sat=new Date(+sat+7*864e5);document.querySelectorAll('.day[data-d="6"]').forEach(c=>c.classList.remove('now'))}
+  const day=x=>new Intl.DateTimeFormat(he?'he-IL':'en-US',{timeZone:'UTC',day:'numeric',month:he?'numeric':'short'}).format(x);
+  $('fri').textContent=he?`השקיעה ביום שישי (${day(fri)}): ${hm(sunset(fri))}`:`Sunset on Friday (${day(fri)}): ${hm(sunset(fri))}`;
+  $('sat').textContent=he?`השקיעה בשבת (${day(sat)}): ${hm(sunset(sat))}`:`Sunset on Shabbat (${day(sat)}): ${hm(sunset(sat))}`;
+  $('satmincha').textContent=hm(sunset(sat)-30*6e4);
   while(d.getUTCDay()>4)d=new Date(+d+864e5);
-  $('mincha').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(sunset(d)-20*6e4);
+  $('mincha').textContent=hm(sunset(d)-20*6e4);
 }
 /* גלריה / gallery */
 const art=[["12", 1113, 773], ["09", 1157, 773], ["16", 1160, 773], ["10", 1143, 772], ["02", 1170, 585], ["17", 1169, 773], ["18", 1153, 773], ["08", 1060, 773], ["13", 1118, 773], ["19", 786, 773], ["15", 772, 773], ["07", 1058, 774], ["14", 548, 771], ["20", 587, 369], ["21", 522, 773], ["11", 1170, 524], ["06", 330, 430], ["03", 392, 438], ["04", 424, 490], ["05", 385, 600], ["01", 1186, 790]];
