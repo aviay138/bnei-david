@@ -1,7 +1,8 @@
 """Builds shop.html and shop-en.html from BOOKS, reusing the header, footer and styles of index.html / en.html.
 Add a book: put its photo in img/, add an entry to BOOKS, run `python3 tools/shop.py`.
 price: number in shekels, or None while unknown. last=True shows a "last copies" label. img: (file, width, height), or None. more: inside pages, (file, width, height, Hebrew alt, English alt)."""
-import re, pathlib
+import re, pathlib, sys
+LAYOUT = 'shelf'   # 'grid' = wall of covers, 'shelf' = covers standing on blue shelves
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://bneidavid.avihaydigital.com/'
 BOOKS = [
@@ -133,10 +134,10 @@ BOOKS = [
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='הוצאת המעבר | נובלות גרפיות | בני דוד פלורנטין', h='הוצאת הַמֶּעֵבֵר', kind='נובלות גרפיות',
     lead='ספרים מצוירים, ישר מבני דוד בפלורנטין.', desc='חנות הספרים של בני דוד: ספרים מצוירים של אברהם גיא ומאיר סרוניא, בהזמנה ישירה מבית הכנסת בפלורנטין, תל אביב.',
-    buy='להזמנה בוואטסאפ', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
+    buy='להזמנה בוואטסאפ', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', back='לכל הספרים', prev='הספר הקודם', next='הספר הבא', all='כל הספרים', pick='בחרו ספר כדי להציץ פנימה.', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
  'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='HaMe’ever Publishing | Graphic novellas | Bnei David Florentin', h='HaMe’ever Publishing', kind='Graphic novellas',
     lead='Illustrated books, straight from Bnei David in Florentin.', desc='The Bnei David book shop: illustrated books by Avraham Guy and Meir Sarunia, ordered directly from the synagogue in Florentin, Tel Aviv.',
-    buy='Order on WhatsApp', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
+    buy='Order on WhatsApp', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', pick='Pick a book to look inside.', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
@@ -156,6 +157,40 @@ html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-fami
 #zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#081022}
 #zoom img{position:absolute;inset:16px 16px 84px;width:calc(100% - 32px);height:calc(100% - 100px);object-fit:contain}
 #zoom button{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer}#zoom button:hover{background:#fff;color:#0D1830}
+/* כל הספרים / all books */
+.cat{margin:44px 0 0;padding:0;list-style:none;display:grid}
+.cat a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);height:100%}.cat a:hover{color:var(--ink)}
+.cat img{filter:drop-shadow(0 8px 12px rgba(18,33,63,.34));transition:transform .25s}
+.cat .tag{position:absolute;background:var(--red);color:#fff;font:1.375rem/1 Hand,cursive;padding:6px 12px 4px;transform:rotate(-4deg);z-index:2}
+.cat li{position:relative}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:64px;padding-top:26px;border-top:2px solid var(--ink)}
+.js .book:not(.on){display:none}.js .books{gap:0}
+html:not(.js) .pager,html:not(.js) .back{display:none}
+.grid .cat{grid-template-columns:repeat(4,minmax(0,1fr));gap:52px 34px}
+.grid .cat img{aspect-ratio:5/7;object-fit:contain;object-position:50% 100%}
+.grid .cat a:hover img{transform:translateY(-8px) rotate(-1.2deg)}
+.grid .cat b{font:900 1.625rem/1.12 Dfus,Ruhl,serif;margin-top:20px;text-wrap:balance}
+.grid .cat i{font:900 1.875rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;color:var(--red);margin-top:auto;padding-top:10px}
+.grid .cat .tag{top:16px;inset-inline-start:-6px}
+.grid:not(.one) :is(.books,.back,.pager){display:none}.grid.one :is(.cat,#shop h1,#shop .lead){display:none}
+.grid.one .books{margin-top:44px}.grid.one #shop{padding-top:34px}
+html:not(.js) .books{display:grid!important}
+.shelf .cat{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding-top:24px}
+.shelf .cat li{padding:0 11px 106px}
+.shelf .cat li::after{content:"";position:absolute;inset:auto 0 76px;height:30px;background:linear-gradient(#6CCBEE 0 9px,#2E93BF 9px);box-shadow:0 12px 14px -6px rgba(18,33,63,.35)}
+.shelf .cat{overflow-x:clip}.shelf .cat li:last-child::after{inset-inline-end:-100vw}
+.shelf .cat a{justify-content:flex-end}
+.shelf .cat img{position:relative;z-index:1;width:auto;max-width:100%;max-height:250px;margin-inline:auto;transform-origin:50% 100%}
+.shelf .cat a:hover img{transform:translateY(-12px)}.shelf .cat a[aria-current] img{transform:translateY(-20px) scale(1.07)}
+.shelf .cat b{position:absolute;inset-inline:4px;top:calc(100% - 58px);text-align:center;font:700 1.0625rem/1.2 Heebo,Arial,sans-serif;text-wrap:balance}.shelf .cat a[aria-current] b{color:var(--red)}
+.shelf .cat i{position:absolute;z-index:2;bottom:66px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--sun);font:900 1.375rem/1 Dfus,Ruhl,serif;padding:7px 13px 6px;box-shadow:0 3px 6px rgba(18,33,63,.3)}
+.shelf .cat a[aria-current] i{background:var(--red);color:#fff}
+.shelf .cat .tag{bottom:120px;inset-inline-start:0}
+.shelf .back{display:none}.shelf .books{margin-top:44px;scroll-margin-top:96px}
+.shelf #shop h1{font-size:clamp(3rem,7vw,5.5rem)}.shelf #shop .kind{font-size:clamp(1.75rem,3.4vw,2.5rem);margin-top:6px}.shelf #shop .lead{margin-top:10px}
+@media(max-width:900px){.grid .cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.grid .cat b{font-size:1.3125rem;margin-top:14px}.grid .cat i{font-size:1.5rem}
+.shelf .cat{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}.shelf .cat li{padding:0 6px 104px}.shelf .cat img{max-height:158px}.shelf .cat li::after{bottom:78px;height:28px}.shelf .cat i{bottom:71px;font-size:1.125rem;padding:5px 9px 4px}.shelf .cat b{top:calc(100% - 64px);font-size:.9375rem}.shelf .cat .tag{bottom:114px;font-size:1.0625rem;padding:5px 8px 3px}.shelf .cat a[aria-current] img{transform:translateY(-10px) scale(1.04)}}
+@media(max-width:480px){.pager .btn{padding:10px 14px;font-size:1rem}}
 .empty{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;border:2px dashed var(--ink)}
 .how{background:var(--sun)}
 @media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
@@ -165,6 +200,29 @@ ZOOM = """/* הגדלת תמונה / enlarge */
 document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),o=$('zoom').querySelector('img');o.src=i.src;o.alt=i.alt;$('zoom').showModal()});
 $('zoom').onclick=()=>$('zoom').close();
 """
+PICK = """/* בחירת ספר / choosing a book */
+const books=[...document.querySelectorAll('.book')],cat=document.querySelector('.cat');let from=0;
+function pick(first){
+  const grid=root.classList.contains('grid');let i=books.findIndex(b=>b.id===location.hash.slice(1));const asked=i>=0;
+  if(!asked&&!grid)i=0;
+  if(asked&&grid&&!root.classList.contains('one'))from=scrollY;
+  root.classList.toggle('one',grid&&asked);
+  books.forEach((b,n)=>b.classList.toggle('on',n===i));
+  cat.querySelectorAll('a').forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const at=(i+books.length)%books.length;
+  $('prev').href='#'+books[(at+books.length-1)%books.length].id;$('next').href='#'+books[(at+1)%books.length].id;
+  if(asked)scrollTo({top:grid?0:document.querySelector('.books').getBoundingClientRect().top+scrollY-96,behavior:grid?'instant':'smooth'});
+  else if(!first)scrollTo({top:from,behavior:'instant'});
+}
+$('all').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);pick()};
+addEventListener('hashchange',()=>pick());addEventListener('popstate',()=>pick());pick(true);
+"""
+def catalog(l, t):
+    li = ''
+    for b in BOOKS:
+        f, w, h = b['img']; tag = f'<span class="tag">{t["last"]}</span>' if b.get('last') else ''
+        li += f'<li><a href="#{b["id"]}">{tag}<img src="img/{f}?v=2" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
+    return f'<ul class="cat" aria-label="{t["all"]}">\n{li}</ul>'
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
 def zoom(f, w, h, alt, t, lazy=' loading="lazy"'):
@@ -208,14 +266,18 @@ for l, t in TXT.items():
     js = one(r"document\.querySelectorAll\('\.wa'\)[^\n]*", s)
     menu = s[s.index('/* תפריט / menu */'):s.index('times(); wall();')]
     main = f'''<main id="main" tabindex="-1">
-{CSS}<section id="shop"><div class="in"><h1>{t["h"]}</h1><p class="kind">{t["kind"]}</p><p class="lead">{t["lead"]}</p>
+{CSS}<section id="shop"><div class="in"><h1>{t["h"]}</h1><p class="kind">{t["kind"]}</p><p class="lead">{t["lead"]} {t["pick"]}</p>
+{catalog(l, t)}
+<a class="btn line back" id="all" href="{t["out"]}">{t["back"]}</a>
 <ul class="books">
 {chr(10).join(book(b, l, t, i) for i, b in enumerate(BOOKS))}
-</ul></div></section>
+</ul>
+<div class="pager"><a class="btn line" id="prev" href="#">{t["prev"]}</a><a class="btn line" id="next" href="#">{t["next"]}</a></div></div></section>
 <section id="author" style="padding-top:0"><div class="in two" style="align-items:start"><h2>{t["about"]}</h2><p>{t["bio"]}</p></div></section>
 <section class="how t b" style="--tear:url(img/tear-paper.svg);--flip:1"><div class="in two"><h2>{t["how"]}</h2><p style="font-size:1.25rem">{t["steps"]}</p></div></section>
 </main>
 <dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}?v=2" alt=""><button type="button">{t["close"]}</button></dialog>
 '''
-    page = head+header+'\n'+main+foot+'\n'+tail+f"<script>\n{{\nconst $=i=>document.getElementById(i), root=document.documentElement;\n{js}\n{ZOOM}{menu}}}\n</script>\n</body>\n</html>\n"
+    head = head.replace('<html ', f'<html class="{LAYOUT}" ', 1).replace('<style>', '<script>document.documentElement.classList.add("js")</script>\n<style>', 1)
+    page = head+header+'\n'+main+foot+'\n'+tail+f"<script>\n{{\nconst $=i=>document.getElementById(i), root=document.documentElement;\n{js}\n{ZOOM}{PICK}{menu}}}\n</script>\n</body>\n</html>\n"
     (ROOT/t['out']).write_text(page, 'utf8'); print(t['out'], len(page))
