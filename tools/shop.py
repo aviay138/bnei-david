@@ -93,6 +93,17 @@ BOOKS = [
          en=('The Tale of Rabbi Shimon in the Cave', 'A graphic novella by Avraham Guy about Rabbi Shimon bar Yochai', 'HaMaavar Publishing'),
          desc=dict(he='סיפורו של רבי שמעון בר יוחאי במערה, שמורכב מכמה סיפורים יחד, מספר הזוהר ומהתלמוד.</p><p class="desc">״נובלה גראפית על ימיו של התנא רבי שמעון בר יוחאי זיע״א במערה, במחבואו מהשלטונות הרומיים. הסיפור התלמודי מסתעף לכיוונים בלתי צפויים, ומתוך העלילה אנו מציצים אל מחוזות המיסתורין של היהדות, בערש היוולדו של ספר הזוהר.״</p><p class="desc"><b>מתוך גב הספר</b>',
                    en='The story of Rabbi Shimon bar Yochai in the cave, woven from several stories in the Zohar and the Talmud.</p><p class="desc">“A graphic novella about the days of the sage Rabbi Shimon bar Yochai in the cave, in hiding from the Roman authorities. The Talmudic story branches in unexpected directions, and through the plot we glimpse the mystical realms of Judaism, at the cradle of the Zohar.”</p><p class="desc"><b>From the back cover (translated)</b>')),
+    dict(id='mazik', price=None, img=('book-mazik.webp', 1057, 1500),
+         more=[('book-mazik-1.webp', 980, 1000, 'עמוד השער: מעשה המזיק ששכן בבית מדרשו של אביי', 'The title page'),
+               ('book-mazik-2.webp', 950, 1360, 'דמות עם ספר בבית המדרש, וקטע משער שבירת הכלים', 'A figure with a book in the study hall, with a passage from the Gate of the Breaking of the Vessels'),
+               ('book-mazik-3.webp', 900, 1280, 'פתיחת הסיפור: נס שקרה לרב אחא בר יעקב', 'The story opens: a miracle that happened to Rav Acha bar Yaakov'),
+               ('book-mazik-4.webp', 910, 1290, 'דמות בגלימה הולכת ברחוב העיר', 'A cloaked figure walking down a city street'),
+               ('book-mazik-5.webp', 987, 1400, 'המזיק בעל שבע הגולגולות', 'The demon with seven skulls'),
+               ('book-mazik-6.webp', 983, 1400, 'רב אחא מתפלל, וראשי המזיק נופלים', 'Rav Acha prays, and the demon’s heads fall')],
+         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'הוצאת המעבר, 2024'),
+         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'HaMaavar Publishing, 2024'),
+         desc=dict(he='סיפור תלמודי על מלחמתו של אחד החכמים עם שד בעל שבעה ראשים.</p><p class="desc">״מסופר על נס שקרה לו לרב אחא בר יעקב כששלח את בנו רב יעקב ללמוד אצל חכם אביי. לאחר שהבן לא סיפק את רצון אביו הלך רב אחא ללמוד במקומו.״</p><p class="desc"><b>מתוך פתיחת הסיפור</b>',
+                   en='A Talmudic story of one sage’s battle with a seven-headed demon.</p><p class="desc">“It is told of a miracle that happened to Rav Acha bar Yaakov when he sent his son, Rav Yaakov, to study with the sage Abaye. When the son did not satisfy his father, Rav Acha went to study in his place.”</p><p class="desc"><b>From the opening of the story (translated)</b>')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
