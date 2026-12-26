@@ -1,6 +1,6 @@
 """Builds shop.html and shop-en.html from BOOKS, reusing the header, footer and styles of index.html / en.html.
 Add a book: put its photo in img/, add an entry to BOOKS, run `python3 tools/shop.py`.
-price: number in shekels, or None while unknown. img: (file, width, height), or None. more: inside pages, (file, width, height, Hebrew alt, English alt)."""
+price: number in shekels, or None while unknown. last=True shows a "last copies" label. img: (file, width, height), or None. more: inside pages, (file, width, height, Hebrew alt, English alt)."""
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://bneidavid.avihaydigital.com/'
@@ -100,11 +100,11 @@ BOOKS = [
                ('book-mazik-4.webp', 910, 1290, 'דמות בגלימה הולכת ברחוב העיר', 'A cloaked figure walking down a city street'),
                ('book-mazik-5.webp', 987, 1400, 'המזיק בעל שבע הגולגולות', 'The demon with seven skulls'),
                ('book-mazik-6.webp', 983, 1400, 'רב אחא מתפלל, וראשי המזיק נופלים', 'Rav Acha prays, and the demon’s heads fall')],
-         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'הוצאת המעבר, 2024'),
-         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'HaMaavar Publishing, 2024'),
+         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'כתב וצייר: אברהם גיא · הוצאת המעבר, 2024'),
+         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'Written and drawn by Avraham Guy · HaMaavar Publishing, 2024'),
          desc=dict(he='סיפור תלמודי על מלחמתו של אחד החכמים עם שד בעל שבעה ראשים.</p><p class="desc">״מסופר על נס שקרה לו לרב אחא בר יעקב כששלח את בנו רב יעקב ללמוד אצל חכם אביי. לאחר שהבן לא סיפק את רצון אביו הלך רב אחא ללמוד במקומו.״</p><p class="desc"><b>מתוך פתיחת הסיפור</b>',
                    en='A Talmudic story of one sage’s battle with a seven-headed demon.</p><p class="desc">“It is told of a miracle that happened to Rav Acha bar Yaakov when he sent his son, Rav Yaakov, to study with the sage Abaye. When the son did not satisfy his father, Rav Acha went to study in his place.”</p><p class="desc"><b>From the opening of the story (translated)</b>')),
-    dict(id='tzelem', price=200, img=('book-tzelem.webp', 1039, 1500),
+    dict(id='tzelem', price=200, last=True, img=('book-tzelem.webp', 1039, 1500),
          more=[('book-tzelem-1.webp', 960, 1400, 'עמוד השער: ספר הצלם', 'The title page: The Book of the Tzelem'),
                ('book-tzelem-2.webp', 933, 1400, 'אנשים מרובעים ואופניים עם גלגלים מרובעים', 'Square people, and bicycles with square wheels'),
                ('book-tzelem-3.webp', 949, 1400, 'דמות מרובעת, ובבועה: היא צהובה ועגולה', 'A square figure, and a speech bubble: “It is yellow and round”'),
@@ -121,10 +121,10 @@ BOOKS = [
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
     lead='ספרים מצוירים, ישר מבני דוד בפלורנטין.', desc='חנות הספרים של בני דוד: ספרים מצוירים של אברהם גיא ומאיר סרוניא, בהזמנה ישירה מבית הכנסת בפלורנטין, תל אביב.',
-    buy='להזמנה בוואטסאפ', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
+    buy='להזמנה בוואטסאפ', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
  'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='Book shop | Bnei David Florentin', h='The shop',
     lead='Illustrated books, straight from Bnei David in Florentin.', desc='The Bnei David book shop: illustrated books by Avraham Guy and Meir Sarunia, ordered directly from the synagogue in Florentin, Tel Aviv.',
-    buy='Order on WhatsApp', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
+    buy='Order on WhatsApp', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
@@ -134,6 +134,8 @@ CSS = """<style>
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:center}
 .book h2{font-size:clamp(2.5rem,5vw,4.25rem)}.book .sub{font-size:1.375rem;margin-top:14px}.book .pub{margin-top:4px}
 .book .desc{margin-top:18px;max-width:40em}
+.last{display:inline-block;margin-top:24px;background:var(--red);color:#fff;font:1.8125rem/1 Hand,cursive;padding:8px 18px 6px;transform:rotate(-2deg)}.last+.price{margin-top:14px}
+html.hc .last{background:#FFE14D;color:#000!important}html.plain .last{font-family:Heebo,Arial,sans-serif;font-size:1.25rem}
 .price{font:900 3.25rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;margin:26px 0 24px}.price.soon{font-size:1.75rem;color:var(--red)}
 .book .pic{width:fit-content;max-width:min(100%,380px);margin-inline:auto}
 .book button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
@@ -166,6 +168,7 @@ def book(b, l, t, i):
         f, w, h = b['img']; pic = zoom(f, w, h, f'{t["cover"]} {name}', t, '')
     else: pic = f'<div class="empty hand">{t["photo"]}</div>'
     price = f'<p class="price">₪{b["price"]}</p>' if b['price'] else f'<p class="price soon">{t["ask"]}</p>'
+    if b.get('last'): price = f'<p class="last">{t["last"]}</p>' + price
     col = ('var(--blue)', 'var(--red)', 'var(--sun)')[i % 3]
     return f'''<li class="book" id="{b['id']}"><div class="layer"><div class="scrap" style="background:{col};width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg">{pic}</figure></div>
 <div><h2>{name}</h2><p class="sub">{sub}</p>{pub}{desc}{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
