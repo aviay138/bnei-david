@@ -104,18 +104,24 @@ header .shop{font-weight:700;text-decoration:none;padding:7px 18px;border:2px so
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:center}
 .book h2{font-size:clamp(2.5rem,5vw,4.25rem)}.book .sub{font-size:1.375rem;margin-top:14px}.book .pub{margin-top:4px}
 .price{font:900 3.25rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;margin:26px 0 24px}.price.soon{font-size:1.75rem;color:var(--red)}
-.book .pic img{object-fit:contain;max-height:620px}
+.book .pic{width:fit-content;max-width:min(100%,380px);margin-inline:auto}
+.book button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+.peek{margin-top:40px}.peek ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}.peek img{aspect-ratio:3/4;object-fit:cover;box-shadow:0 4px 12px rgba(18,33,63,.25);transition:transform .2s}.peek button:hover img{transform:translateY(-4px)}
+#zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#081022}
+#zoom img{position:absolute;inset:16px 16px 84px;width:calc(100% - 32px);height:calc(100% - 100px);object-fit:contain}
+#zoom button{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer}#zoom button:hover{background:#fff;color:#0D1830}
 .empty{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;border:2px dashed var(--ink)}
 .how{background:var(--sun)}
 @media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="shop"><div class="in"><h1>The shop</h1><p class="lead">Avraham Guy’s books, straight from Bnei David in Florentin.</p>
 <ul class="books">
-<li class="book" id="tzinorot"><div class="layer"><div class="scrap" style="background:var(--blue);width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg"><div class="empty hand">Book photo goes here</div></figure></div>
-<div><h2>The Scroll of Pipes</h2><p class="sub">The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)</p><p class="pub">HaMaavar Publishing</p><p class="price soon">Price coming soon</p><a class="btn wa" data-he="היי, אשמח להזמין את הספר ״מגילת הצינורות״" data-en="Hi, I’d like to order the book “The Scroll of Pipes”" href="https://wa.me/972587943647">Order on WhatsApp</a></div></li>
+<li class="book" id="tzinorot"><div class="layer"><div class="scrap" style="background:var(--blue);width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg"><button type="button" class="z" aria-label="Enlarge: Cover of The Scroll of Pipes"><img src="img/book-esther.webp" width="815" height="1490" alt="Cover of The Scroll of Pipes"></button></figure></div>
+<div><h2>The Scroll of Pipes</h2><p class="sub">The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)</p><p class="pub">HaMaavar Publishing</p><p class="price soon">Price coming soon</p><a class="btn wa" data-he="היי, אשמח להזמין את הספר ״מגילת הצינורות״" data-en="Hi, I’d like to order the book “The Scroll of Pipes”" href="https://wa.me/972587943647">Order on WhatsApp</a><div class="peek"><p class="hand">A look inside</p><ul><li><button type="button" class="z" aria-label="Enlarge: The opening page, above a palace of pipes"><img src="img/book-esther-1.webp" width="933" height="1400" loading="lazy" alt="The opening page, above a palace of pipes"></button></li><li><button type="button" class="z" aria-label="Enlarge: A page of verses with two palace paintings"><img src="img/book-esther-2.webp" width="790" height="978" loading="lazy" alt="A page of verses with two palace paintings"></button></li><li><button type="button" class="z" aria-label="Enlarge: A spread of the scroll text with paintings below"><img src="img/book-esther-3.webp" width="1077" height="1400" loading="lazy" alt="A spread of the scroll text with paintings below"></button></li><li><button type="button" class="z" aria-label="Enlarge: A spread of full-page paintings"><img src="img/book-esther-4.webp" width="1240" height="1230" loading="lazy" alt="A spread of full-page paintings"></button></li></ul></div></div></li>
 </ul></div></section>
 <section class="how t b" style="--tear:url(img/tear-paper.svg);--flip:1"><div class="in two"><h2>How do I order?</h2><p style="font-size:1.25rem">Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.</p></div></section>
 </main>
+<dialog id="zoom"><img src="img/book-esther.webp" alt=""><button type="button">Close</button></dialog>
 <style>footer{display:flex;flex-wrap:wrap;gap:6px 28px;padding:26px var(--pad)}footer span{margin-inline-end:auto}</style><style>.bar{display:none}</style><style>@media(max-width:700px){.bar{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:15;background:var(--paper);border-top:2px solid var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.bar .btn{padding:8px}}</style>
 <footer><span>Bnei David community · Florentin, Tel Aviv</span><a href="https://www.facebook.com/bneydavid">Facebook</a><a href="https://www.instagram.com/avrahamguy.art/">Instagram</a><button type="button" id="stmt">Accessibility statement</button><a href="en.html#top">Back to top</a>
 <p class="by">Designed and built by <a href="https://avihaydigital.com/?lang=en"><strong>Avihay Aharony</strong></a><a href="https://avihaydigital.com/?lang=en">See the portfolio</a><a href="mailto:aviay138@gmail.com">Want a site like this? aviay138@gmail.com</a></p></footer>
@@ -156,6 +162,9 @@ html.hc :is(.scrap,.disc),html.hc .t::before,html.hc .b::after{display:none}html
 {
 const $=i=>document.getElementById(i), root=document.documentElement;
 document.querySelectorAll('.wa').forEach(a=>a.href+='?text='+encodeURIComponent(a.dataset[root.lang]));
+/* הגדלת תמונה / enlarge */
+document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),o=$('zoom').querySelector('img');o.src=i.src;o.alt=i.alt;$('zoom').showModal()});
+$('zoom').onclick=()=>$('zoom').close();
 /* תפריט / menu */
 const menu=o=>{$('nav').classList.toggle('show',o);$('burger').setAttribute('aria-expanded',o)};
 $('burger').onclick=()=>menu(!$('nav').classList.contains('show'));

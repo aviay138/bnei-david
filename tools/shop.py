@@ -1,21 +1,25 @@
 """Builds shop.html and shop-en.html from BOOKS, reusing the header, footer and styles of index.html / en.html.
 Add a book: put its photo in img/, add an entry to BOOKS, run `python3 tools/shop.py`.
-price: number in shekels, or None while unknown. img: (file, width, height), or None."""
+price: number in shekels, or None while unknown. img: (file, width, height), or None. more: inside pages, (file, width, height, Hebrew alt, English alt)."""
 import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://bneidavid.avihaydigital.com/'
 BOOKS = [
-    dict(id='tzinorot', price=None, img=None,
-         he=('מגילת הצינורות', 'מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת המעבר'),
+    dict(id='tzinorot', price=None, img=('book-esther.webp', 815, 1490),
+         more=[('book-esther-1.webp', 933, 1400, 'הפתיחה: ויהי בימי אחשורוש, מעל ארמון של צינורות', 'The opening page, above a palace of pipes'),
+               ('book-esther-2.webp', 790, 978, 'עמוד עם פסוקי המגילה ושני ציורי ארמונות', 'A page of verses with two palace paintings'),
+               ('book-esther-3.webp', 1077, 1400, 'כפולת עמודים עם כתב המגילה וציורים בתחתית', 'A spread of the scroll text with paintings below'),
+               ('book-esther-4.webp', 1240, 1230, 'כפולת ציורים על עמודים מלאים', 'A spread of full-page paintings')],
+         he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת המעבר'),
          en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', 'HaMaavar Publishing')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
     lead='הספרים של אברהם גיא, ישר מבני דוד בפלורנטין.', desc='חנות הספרים של בני דוד: ספרים מצוירים של אברהם גיא, בהזמנה ישירה מבית הכנסת בפלורנטין, תל אביב.',
-    buy='להזמנה בוואטסאפ', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
+    buy='להזמנה בוואטסאפ', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
  'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='Book shop | Bnei David Florentin', h='The shop',
     lead='Avraham Guy’s books, straight from Bnei David in Florentin.', desc='The Bnei David book shop: illustrated books by Avraham Guy, ordered directly from the synagogue in Florentin, Tel Aviv.',
-    buy='Order on WhatsApp', ask='Price coming soon', photo='Book photo goes here', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
+    buy='Order on WhatsApp', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
@@ -25,23 +29,38 @@ CSS = """<style>
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:center}
 .book h2{font-size:clamp(2.5rem,5vw,4.25rem)}.book .sub{font-size:1.375rem;margin-top:14px}.book .pub{margin-top:4px}
 .price{font:900 3.25rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;margin:26px 0 24px}.price.soon{font-size:1.75rem;color:var(--red)}
-.book .pic img{object-fit:contain;max-height:620px}
+.book .pic{width:fit-content;max-width:min(100%,380px);margin-inline:auto}
+.book button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+.peek{margin-top:40px}.peek ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}.peek img{aspect-ratio:3/4;object-fit:cover;box-shadow:0 4px 12px rgba(18,33,63,.25);transition:transform .2s}.peek button:hover img{transform:translateY(-4px)}
+#zoom{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#081022}
+#zoom img{position:absolute;inset:16px 16px 84px;width:calc(100% - 32px);height:calc(100% - 100px);object-fit:contain}
+#zoom button{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);min-height:52px;padding:0 28px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 1.125rem Heebo,Arial,sans-serif;cursor:pointer}#zoom button:hover{background:#fff;color:#0D1830}
 .empty{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;border:2px dashed var(--ink)}
 .how{background:var(--sun)}
 @media(max-width:760px){.book{grid-template-columns:minmax(0,1fr)}}
 </style>
 """
+ZOOM = """/* הגדלת תמונה / enlarge */
+document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),o=$('zoom').querySelector('img');o.src=i.src;o.alt=i.alt;$('zoom').showModal()});
+$('zoom').onclick=()=>$('zoom').close();
+"""
 def one(pat, s):
     m = re.search(pat, s, re.S); assert m, pat; return m.group(0)
+def zoom(f, w, h, alt, t, lazy=' loading="lazy"'):
+    return f'<button type="button" class="z" aria-label="{t["zoom"]}: {alt}"><img src="img/{f}" width="{w}" height="{h}"{lazy} alt="{alt}"></button>'
+def peek(b, l, t):
+    if not b.get('more'): return ''
+    lis = ''.join('<li>'+zoom(f, w, h, he if l == 'he' else en, t)+'</li>' for f, w, h, he, en in b['more'])
+    return f'<div class="peek"><p class="hand">{t["inside"]}</p><ul>{lis}</ul></div>'
 def book(b, l, t, i):
     name, sub, pub = b[l]
     if b['img']:
-        f, w, h = b['img']; pic = f'<img src="img/{f}" width="{w}" height="{h}" alt="{t["cover"]} {name}">'
+        f, w, h = b['img']; pic = zoom(f, w, h, f'{t["cover"]} {name}', t, '')
     else: pic = f'<div class="empty hand">{t["photo"]}</div>'
     price = f'<p class="price">₪{b["price"]}</p>' if b['price'] else f'<p class="price soon">{t["ask"]}</p>'
     col = ('var(--blue)', 'var(--red)', 'var(--sun)')[i % 3]
     return f'''<li class="book" id="{b['id']}"><div class="layer"><div class="scrap" style="background:{col};width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg">{pic}</figure></div>
-<div><h2>{name}</h2><p class="sub">{sub}</p><p class="pub">{pub}</p>{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a></div></li>'''
+<div><h2>{name}</h2><p class="sub">{sub}</p><p class="pub">{pub}</p>{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
 for l, t in TXT.items():
     s = (ROOT/t['src']).read_text('utf8')
     head = s[:s.index('<header>')]
@@ -71,6 +90,7 @@ for l, t in TXT.items():
 </ul></div></section>
 <section class="how t b" style="--tear:url(img/tear-paper.svg);--flip:1"><div class="in two"><h2>{t["how"]}</h2><p style="font-size:1.25rem">{t["steps"]}</p></div></section>
 </main>
+<dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}" alt=""><button type="button">{t["close"]}</button></dialog>
 '''
-    page = head+header+'\n'+main+foot+'\n'+tail+f"<script>\n{{\nconst $=i=>document.getElementById(i), root=document.documentElement;\n{js}\n{menu}}}\n</script>\n</body>\n</html>\n"
+    page = head+header+'\n'+main+foot+'\n'+tail+f"<script>\n{{\nconst $=i=>document.getElementById(i), root=document.documentElement;\n{js}\n{ZOOM}{menu}}}\n</script>\n</body>\n</html>\n"
     (ROOT/t['out']).write_text(page, 'utf8'); print(t['out'], len(page))
