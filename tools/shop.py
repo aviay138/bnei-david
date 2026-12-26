@@ -10,8 +10,8 @@ BOOKS = [
                ('book-esther-2.webp', 790, 978, 'עמוד עם פסוקי המגילה ושני ציורי ארמונות', 'A page of verses with two palace paintings'),
                ('book-esther-3.webp', 1077, 1400, 'כפולת עמודים עם כתב המגילה וציורים בתחתית', 'A spread of the scroll text with paintings below'),
                ('book-esther-4.webp', 1240, 1230, 'כפולת ציורים על עמודים מלאים', 'A spread of full-page paintings')],
-         he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת המעבר'),
-         en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', 'HaMaavar Publishing')),
+         he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת הַמֶּעֵבֵר'),
+         en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', 'HaMe’ever Publishing')),
     dict(id='bereshit', price=200, img=('book-bereshit.webp', 1153, 1500),
          more=[('book-bereshit-1.webp', 1017, 1400, 'בני ציה יושבים ליד אגם, בין עצים מפותלים', 'People of Tziah by a lake, among twisted trees'),
                ('book-bereshit-2.webp', 1000, 1400, 'חומות וכיפות של ירושלים, ודמות קטנה מאירה למרגלותיהן', 'The walls and domes of Jerusalem, with a small glowing figure below'),
@@ -42,10 +42,10 @@ BOOKS = [
                ('book-metzoraim-5.webp', 969, 1400, 'גרגרת, שד מארץ גיא', 'Gargeret, a demon from the land of Gei'),
                ('book-metzoraim-6.webp', 946, 1400, 'צללית של יצור מתחת לכתב יד אדום', 'The shadow of a creature below red handwriting'),
                ('book-metzoraim-7.webp', 992, 1400, 'גב הספר', 'The back cover')],
-         he=('מעשה המצורעים', 'נובלה גרפית של מאיר סרוניא: מעשה מופלא מספר הזוהר', 'הוצאת המעבר'),
-         en=('The Tale of the Lepers', 'A graphic novella by Meir Sarunia: a wondrous tale from the Zohar (Ma’aseh HaMetzoraim)', 'HaMaavar Publishing'),
-         desc=dict(he='״רבי יצחק היה הולך לגינת ביתן של אביו. ראה אדם אחד שסר לצד הדרך לנוח מעט במשא הקשור על כתפיו.״ כך נפתח הסיפור, על פי זוהר תזריע, דף נ״א.</p><p class="desc">הספר הוא חלק מסדרת חוברות קומיקס של הוצאת המעבר ״לכל מה שהוא מוזר מפחיד מעל הטבע המתוארים במקורותינו״.',
-                   en='“Rabbi Yitzchak was walking to his father’s estate. He saw a man who had turned aside from the road to rest a little with the load tied to his shoulders.” So the story opens, following Zohar Tazria, page 51.</p><p class="desc">The book is part of a comic book series from HaMaavar Publishing, for everything strange, frightening and supernatural described in our sources.')),
+         he=('מעשה המצורעים', 'נובלה גרפית של מאיר סרוניא: מעשה מופלא מספר הזוהר', 'הוצאת הַמֶּעֵבֵר'),
+         en=('The Tale of the Lepers', 'A graphic novella by Meir Sarunia: a wondrous tale from the Zohar (Ma’aseh HaMetzoraim)', 'HaMe’ever Publishing'),
+         desc=dict(he='״רבי יצחק היה הולך לגינת ביתן של אביו. ראה אדם אחד שסר לצד הדרך לנוח מעט במשא הקשור על כתפיו.״ כך נפתח הסיפור, על פי זוהר תזריע, דף נ״א.</p><p class="desc">הספר הוא חלק מסדרת חוברות קומיקס של הוצאת הַמֶּעֵבֵר ״לכל מה שהוא מוזר מפחיד מעל הטבע המתוארים במקורותינו״.',
+                   en='“Rabbi Yitzchak was walking to his father’s estate. He saw a man who had turned aside from the road to rest a little with the load tied to his shoulders.” So the story opens, following Zohar Tazria, page 51.</p><p class="desc">The book is part of a comic book series from HaMe’ever Publishing, for everything strange, frightening and supernatural described in our sources.')),
     dict(id='talsam', price=150, img=('book-talsam.webp', 1057, 1500),
          more=[('book-talsam-1.webp', 968, 1400, 'עמוד השער: טאלסאם, ספר החזיונות', 'The title page: Talsam, the Book of Visions'),
                ('book-talsam-2.webp', 910, 1350, 'פתיחת החלום: חלמתי חלום גדול ושכחתיו', 'The dream begins: “I dreamed a great dream and forgot it”'),
@@ -55,20 +55,20 @@ BOOKS = [
                ('book-talsam-6.webp', 920, 1400, 'הקרב עם המפלצת', 'The battle with the monster'),
                ('book-talsam-7.webp', 920, 1400, 'המפלצות באות לעזור זו לזו', 'The monsters come to help one another'),
                ('book-talsam-8.webp', 992, 1400, 'גב הספר', 'The back cover')],
-         he=('טאלסאם', 'נובלה גרפית של אברהם גיא, מבוססת על אחד החזיונות שראה רבי חיים ויטל זצ״ל בספרו ״ספר החזיונות״', 'הוצאת המעבר'),
-         en=('Talsam', 'A graphic novella by Avraham Guy, based on one of the visions Rabbi Chaim Vital recorded in his Book of Visions (Sefer HaChezyonot)', 'HaMaavar Publishing'),
+         he=('טאלסאם', 'נובלה גרפית של אברהם גיא, מבוססת על אחד החזיונות שראה רבי חיים ויטל זצ״ל בספרו ״ספר החזיונות״', 'הוצאת הַמֶּעֵבֵר'),
+         en=('Talsam', 'A graphic novella by Avraham Guy, based on one of the visions Rabbi Chaim Vital recorded in his Book of Visions (Sefer HaChezyonot)', 'HaMe’ever Publishing'),
          desc=dict(he='חלום בלהות שחלם רבי חיים ויטל על אבן אחת שנהפכה למפלצת מצמררת שבאה להילחם איתו...</p><p class="desc">חלום זה משקף את מלחמות הס״מ וגונדא (פמליה) דיליה (שלו) יחד עם כוח הקדושה, שכל אחד מנסה להכניע את שכנגדו, וכמה חלומות מסוג זה מצויים בספר ״החזיונות״ של רבי חיים ויטל זצ״ל.</p><p class="desc">חזיון הטאלסאם נמצא בספר החזיונות, דף קס״ז, אות מ״ד.',
                    en='A nightmare dreamed by Rabbi Chaim Vital, about a stone that turned into a chilling monster and came to fight him...</p><p class="desc">The dream reflects the wars of Samael and his host with the power of holiness, each trying to subdue the other. Several dreams of this kind appear in Rabbi Chaim Vital’s Book of Visions.</p><p class="desc">The vision of the Talsam is found in the Book of Visions, page 167, section 44.')),
     dict(id='arka', price=150, img=('book-arka.webp', 1056, 1500),
          more=[('book-arka-1.webp', 953, 1400, 'האיש מתעורר בארץ ארקא, מוקף בדמויות שקוראות לו אבא', 'The man wakes in the land of Arka, surrounded by figures who call him father'),
                ('book-arka-2.webp', 944, 1400, 'האיש נמלט אל ההר', 'The man flees to the mountain'),
                ('book-arka-3.webp', 908, 1400, 'עמוד קומיקס: הגעת לארץ ארקא', 'A comic page: “You have reached the land of Arka”'),
-               ('book-arka-4.webp', 1150, 1100, 'עמוד מתוך החוברת: סדרת חוברות קומיקס של הוצאת המעבר', 'A page from the book: the HaMaavar comic book series'),
+               ('book-arka-4.webp', 1150, 1100, 'עמוד מתוך החוברת: סדרת חוברות קומיקס של הוצאת הַמֶּעֵבֵר', 'A page from the book: the HaMe’ever comic book series'),
                ('book-arka-5.webp', 981, 1400, 'גב החוברת', 'The back cover')],
-         he=('הנפילה לארץ ארקא', 'מעשיות משבע ארצות: חוברת קומיקס של אברהם גיא', 'הוצאת המעבר, 2022'),
-         en=('The Fall to the Land of Arka', 'Tales from the Seven Lands: a comic book by Avraham Guy', 'HaMaavar Publishing, 2022'),
-         desc=dict(he='מעשה באדם שנפל לארץ ארקא ועובר שם הרפתקה.</p><p class="desc"><b>ספר בהמשכים, חלק ראשון.</b> חכו לחלק השני, עובדים עליו עכשיו.</p><p class="desc">״המעבר היא הוצאה לאור של קומיקס, שאוב כל כולו מעולם המדרשים, התלמוד וספר הזוהר.״',
-                   en='The story of a man who fell to the land of Arka, and the adventure he goes through there.</p><p class="desc"><b>A continuing story, part one.</b> Part two is in the works.</p><p class="desc">“HaMaavar is a publisher of comics drawn entirely from the world of the Midrash, the Talmud and the Zohar.”')),
+         he=('הנפילה לארץ ארקא', 'מעשיות משבע ארצות: חוברת קומיקס של אברהם גיא', 'הוצאת הַמֶּעֵבֵר, 2022'),
+         en=('The Fall to the Land of Arka', 'Tales from the Seven Lands: a comic book by Avraham Guy', 'HaMe’ever Publishing, 2022'),
+         desc=dict(he='מעשה באדם שנפל לארץ ארקא ועובר שם הרפתקה.</p><p class="desc"><b>ספר בהמשכים, חלק ראשון.</b> חכו לחלק השני, עובדים עליו עכשיו.</p><p class="desc">״הַמֶּעֵבֵר היא הוצאה לאור של קומיקס, שאוב כל כולו מעולם המדרשים, התלמוד וספר הזוהר.״',
+                   en='The story of a man who fell to the land of Arka, and the adventure he goes through there.</p><p class="desc"><b>A continuing story, part one.</b> Part two is in the works.</p><p class="desc">“HaMe’ever is a publisher of comics drawn entirely from the world of the Midrash, the Talmud and the Zohar.”')),
     dict(id='raba', price=100, img=('book-raba.webp', 1048, 1500),
          more=[('book-raba-1.webp', 912, 1400, 'רבה בר בר חנה רואה צפרדע גדולה כמו כרך של שישים בתים', 'Rabbah bar bar Hana sees a frog as big as a town of sixty houses'),
                ('book-raba-2.webp', 965, 1400, 'הצפרדע הענקית בתוך העיר', 'The giant frog in the city'),
@@ -76,8 +76,8 @@ BOOKS = [
                ('book-raba-4.webp', 884, 1400, 'בא תנין ובלע לאותו צפרדע', 'A crocodile came and swallowed the frog'),
                ('book-raba-5.webp', 951, 1400, 'אסטרונאוט עם ציצית בחלל, ודברי רב פפא בר שמואל', 'An astronaut wearing tzitzit in space, with the words of Rav Pappa bar Shmuel'),
                ('book-raba-6.webp', 996, 1400, 'גב הספר', 'The back cover')],
-         he=('מעשה מרבה בר בר חנה', 'אגדות חז״ל בקומיקס של אברהם גיא', 'הוצאת המעבר'),
-         en=('The Tale of Rabbah bar bar Hana', 'Legends of the Sages in a comic book by Avraham Guy', 'HaMaavar Publishing'),
+         he=('מעשה מרבה בר בר חנה', 'אגדות חז״ל בקומיקס של אברהם גיא', 'הוצאת הַמֶּעֵבֵר'),
+         en=('The Tale of Rabbah bar bar Hana', 'Legends of the Sages in a comic book by Avraham Guy', 'HaMe’ever Publishing'),
          desc=dict(he='אגדות מופלאות משנים קדמוניות.</p><p class="desc">״שלא כשאר האגדות הרבות הקדמוניות שונים הם אגדות של רבה בר בר חנה במוזרותם, ועל כן הציתו את סקרנותם של רבים וגם מבין אומות העולם.״</p><p class="desc"><b>מתוך גב הספר</b>',
                    en='Wondrous legends from ancient times.</p><p class="desc">“Unlike the many other ancient legends, those of Rabbah bar bar Hana stand apart in their strangeness, and so they have sparked the curiosity of many, among the nations of the world as well.”</p><p class="desc"><b>From the back cover (translated)</b>')),
     dict(id='rashbi', price=150, img=('book-rashbi.webp', 1182, 1500),
@@ -89,8 +89,8 @@ BOOKS = [
                ('book-rashbi-6.webp', 930, 1220, 'רבי פנחס יוצא לחפש את רשב״י וחוצה את הכינרת', 'Rabbi Pinchas sets out to find Rashbi and crosses the Kinneret'),
                ('book-rashbi-7.webp', 930, 1180, 'לימוד בספר, עם דברי הזוהר על אילן החיים', 'Studying a book, with words of the Zohar on the Tree of Life'),
                ('book-rashbi-8.webp', 1127, 1400, 'גב הספר', 'The back cover')],
-         he=('מעשה מרבי שמעון במערה', 'נובלה גרפית של אברהם גיא על רבי שמעון בר יוחאי', 'הוצאת המעבר'),
-         en=('The Tale of Rabbi Shimon in the Cave', 'A graphic novella by Avraham Guy about Rabbi Shimon bar Yochai', 'HaMaavar Publishing'),
+         he=('מעשה מרבי שמעון במערה', 'נובלה גרפית של אברהם גיא על רבי שמעון בר יוחאי', 'הוצאת הַמֶּעֵבֵר'),
+         en=('The Tale of Rabbi Shimon in the Cave', 'A graphic novella by Avraham Guy about Rabbi Shimon bar Yochai', 'HaMe’ever Publishing'),
          desc=dict(he='סיפורו של רבי שמעון בר יוחאי במערה, שמורכב מכמה סיפורים יחד, מספר הזוהר ומהתלמוד.</p><p class="desc">״נובלה גראפית על ימיו של התנא רבי שמעון בר יוחאי זיע״א במערה, במחבואו מהשלטונות הרומיים. הסיפור התלמודי מסתעף לכיוונים בלתי צפויים, ומתוך העלילה אנו מציצים אל מחוזות המיסתורין של היהדות, בערש היוולדו של ספר הזוהר.״</p><p class="desc"><b>מתוך גב הספר</b>',
                    en='The story of Rabbi Shimon bar Yochai in the cave, woven from several stories in the Zohar and the Talmud.</p><p class="desc">“A graphic novella about the days of the sage Rabbi Shimon bar Yochai in the cave, in hiding from the Roman authorities. The Talmudic story branches in unexpected directions, and through the plot we glimpse the mystical realms of Judaism, at the cradle of the Zohar.”</p><p class="desc"><b>From the back cover (translated)</b>')),
     dict(id='mazik', price=100, img=('book-mazik.webp', 1057, 1500),
@@ -100,8 +100,8 @@ BOOKS = [
                ('book-mazik-4.webp', 910, 1290, 'דמות בגלימה הולכת ברחוב העיר', 'A cloaked figure walking down a city street'),
                ('book-mazik-5.webp', 987, 1400, 'המזיק בעל שבע הגולגולות', 'The demon with seven skulls'),
                ('book-mazik-6.webp', 983, 1400, 'רב אחא מתפלל, וראשי המזיק נופלים', 'Rav Acha prays, and the demon’s heads fall')],
-         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'כתב וצייר: אברהם גיא · הוצאת המעבר, 2024'),
-         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'Written and drawn by Avraham Guy · HaMaavar Publishing, 2024'),
+         he=('מעשה המזיק ששכן בבית מדרשו של אביי', 'חוברת מצוירת על פי מסכת קידושין, דף כ״ט ע״ב', 'כתב וצייר: אברהם גיא · הוצאת הַמֶּעֵבֵר, 2024'),
+         en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'Written and drawn by Avraham Guy · HaMe’ever Publishing, 2024'),
          desc=dict(he='סיפור תלמודי על מלחמתו של אחד החכמים עם שד בעל שבעה ראשים.</p><p class="desc">״מסופר על נס שקרה לו לרב אחא בר יעקב כששלח את בנו רב יעקב ללמוד אצל חכם אביי. לאחר שהבן לא סיפק את רצון אביו הלך רב אחא ללמוד במקומו.״</p><p class="desc"><b>מתוך פתיחת הסיפור</b>',
                    en='A Talmudic story of one sage’s battle with a seven-headed demon.</p><p class="desc">“It is told of a miracle that happened to Rav Acha bar Yaakov when he sent his son, Rav Yaakov, to study with the sage Abaye. When the son did not satisfy his father, Rav Acha went to study in his place.”</p><p class="desc"><b>From the opening of the story (translated)</b>')),
     dict(id='tzelem', price=200, last=True, img=('book-tzelem.webp', 1039, 1500),
@@ -125,23 +125,24 @@ BOOKS = [
                ('book-haggadah-5.webp', 931, 1400, 'ארבעת הבנים, כנגד ארבע הכוסות וארבעת העולמות', 'The Four Sons, set against the four cups and the four worlds'),
                ('book-haggadah-6.webp', 880, 1330, 'ברוך שומר הבטחתו לישראל', 'Baruch Shomer Havtachato'),
                ('book-haggadah-7.webp', 920, 1390, 'והיא שעמדה לאבותינו ולנו', 'Vehi She’amda')],
-         he=('הגדה של פסח', 'מצוירת כולה בעיפרון על ידי אברהם גיא, עם פרשנות קבלית', 'הוצאת המעבר'),
-         en=('Passover Haggadah', 'Drawn entirely in pencil by Avraham Guy, with Kabbalistic commentary', 'HaMaavar Publishing'),
+         he=('הגדה של פסח', 'מצוירת כולה בעיפרון על ידי אברהם גיא, עם פרשנות קבלית', 'הוצאת הַמֶּעֵבֵר'),
+         en=('Passover Haggadah', 'Drawn entirely in pencil by Avraham Guy, with Kabbalistic commentary', 'HaMe’ever Publishing'),
          desc=dict(he='הפרשנות מפי המקובל רבי יעקב קאפיל ליפשיץ ז״ל ממעזיריטש, מחבר הספר ״שערי גן עדן״.',
                    en='The commentary is by the Kabbalist Rabbi Yaakov Koppel Lifshitz of Mezeritch, author of Sha’arei Gan Eden (The Gates of the Garden of Eden).')),
 ]
 TXT = {
- 'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
+ 'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='הוצאת המעבר | נובלות גרפיות | בני דוד פלורנטין', h='הוצאת הַמֶּעֵבֵר', kind='נובלות גרפיות',
     lead='ספרים מצוירים, ישר מבני דוד בפלורנטין.', desc='חנות הספרים של בני דוד: ספרים מצוירים של אברהם גיא ומאיר סרוניא, בהזמנה ישירה מבית הכנסת בפלורנטין, תל אביב.',
     buy='להזמנה בוואטסאפ', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
- 'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='Book shop | Bnei David Florentin', h='The shop',
+ 'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='HaMe’ever Publishing | Graphic novellas | Bnei David Florentin', h='HaMe’ever Publishing', kind='Graphic novellas',
     lead='Illustrated books, straight from Bnei David in Florentin.', desc='The Bnei David book shop: illustrated books by Avraham Guy and Meir Sarunia, ordered directly from the synagogue in Florentin, Tel Aviv.',
     buy='Order on WhatsApp', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
 #shop .lead{margin-top:22px;font-size:1.375rem}
-#shop h1{margin:0;font:900 clamp(4rem,11vw,9rem)/.95 Dfus,Ruhl,serif}
+#shop h1{margin:0;font:900 clamp(3rem,8.4vw,7.25rem)/1.12 Dfus,Ruhl,serif}html[lang=en] #shop h1{font-size:clamp(2.75rem,7vw,6rem)}
+#shop .kind{font:900 clamp(1.875rem,4vw,3.25rem)/1.1 Dfus,Ruhl,serif;color:var(--red);margin-top:12px}
 .books{display:grid;gap:clamp(80px,9vw,130px);margin:64px 0 0;padding:0;list-style:none}
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:center}
 .book h2{font-size:clamp(2.5rem,5vw,4.25rem)}.book .sub{font-size:1.375rem;margin-top:14px}.book .pub{margin-top:4px}
@@ -207,7 +208,7 @@ for l, t in TXT.items():
     js = one(r"document\.querySelectorAll\('\.wa'\)[^\n]*", s)
     menu = s[s.index('/* תפריט / menu */'):s.index('times(); wall();')]
     main = f'''<main id="main" tabindex="-1">
-{CSS}<section id="shop"><div class="in"><h1>{t["h"]}</h1><p class="lead">{t["lead"]}</p>
+{CSS}<section id="shop"><div class="in"><h1>{t["h"]}</h1><p class="kind">{t["kind"]}</p><p class="lead">{t["lead"]}</p>
 <ul class="books">
 {chr(10).join(book(b, l, t, i) for i, b in enumerate(BOOKS))}
 </ul></div></section>
