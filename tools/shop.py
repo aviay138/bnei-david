@@ -46,7 +46,7 @@ BOOKS = [
          en=('The Tale of the Lepers', 'A graphic novella by Meir Sarunia: a wondrous tale from the Zohar (Ma’aseh HaMetzoraim)', 'HaMaavar Publishing'),
          desc=dict(he='״רבי יצחק היה הולך לגינת ביתן של אביו. ראה אדם אחד שסר לצד הדרך לנוח מעט במשא הקשור על כתפיו.״ כך נפתח הסיפור, על פי זוהר תזריע, דף נ״א.</p><p class="desc">הספר הוא חלק מסדרת חוברות קומיקס של הוצאת המעבר ״לכל מה שהוא מוזר מפחיד מעל הטבע המתוארים במקורותינו״.',
                    en='“Rabbi Yitzchak was walking to his father’s estate. He saw a man who had turned aside from the road to rest a little with the load tied to his shoulders.” So the story opens, following Zohar Tazria, page 51.</p><p class="desc">The book is part of a comic book series from HaMaavar Publishing, for everything strange, frightening and supernatural described in our sources.')),
-    dict(id='talsam', price=100, img=('book-talsam.webp', 1057, 1500),
+    dict(id='talsam', price=150, img=('book-talsam.webp', 1057, 1500),
          more=[('book-talsam-1.webp', 968, 1400, 'עמוד השער: טאלסאם, ספר החזיונות', 'The title page: Talsam, the Book of Visions'),
                ('book-talsam-2.webp', 910, 1350, 'פתיחת החלום: חלמתי חלום גדול ושכחתיו', 'The dream begins: “I dreamed a great dream and forgot it”'),
                ('book-talsam-3.webp', 910, 1350, 'רבי חיים ויטל, עיניו עצומות', 'Rabbi Chaim Vital, his eyes closed'),
