@@ -5,7 +5,7 @@ import re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://bneidavid.avihaydigital.com/'
 BOOKS = [
-    dict(id='tzinorot', price=None, img=('book-esther.webp', 815, 1490),
+    dict(id='tzinorot', price=200, img=('book-esther.webp', 815, 1490),
          more=[('book-esther-1.webp', 933, 1400, 'הפתיחה: ויהי בימי אחשורוש, מעל ארמון של צינורות', 'The opening page, above a palace of pipes'),
                ('book-esther-2.webp', 790, 978, 'עמוד עם פסוקי המגילה ושני ציורי ארמונות', 'A page of verses with two palace paintings'),
                ('book-esther-3.webp', 1077, 1400, 'כפולת עמודים עם כתב המגילה וציורים בתחתית', 'A spread of the scroll text with paintings below'),
