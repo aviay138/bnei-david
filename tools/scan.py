@@ -14,9 +14,10 @@ WHITE = {
  'tzelem':(254,234,206),'tzelem-1':(245,229,203),'tzelem-2':(246,232,206),'tzelem-3':(246,229,201),'tzelem-4':(248,238,215),'tzelem-5':(241,227,210),'tzelem-6':(248,229,194),'tzelem-7':(248,238,216),'tzelem-8':(248,229,202),
  'yetzurim':(254,234,203),'yetzurim-1':(253,237,200),'yetzurim-2':(254,230,200),'yetzurim-3':(251,224,200),'yetzurim-4':(254,228,198),
  'haggadah-1':(233,225,215),'haggadah-2':(238,221,203),'haggadah-3':(231,220,210),'haggadah-4':(232,222,211),'haggadah-5':(228,217,207),'haggadah-6':(229,221,215),'haggadah-7':(228,218,209),'haggadah':(232,227,214),
+ 'tzelem-special':(250,212,196),'tzelem-special-1':(243,234,217),'tzelem-special-2':(236,231,221),'tzelem-special-3':(240,234,226),'tzelem-special-4':(227,222,216),
 }
-FLAT = {'haggadah',*[f'haggadah-{i}' for i in range(1,8)],'esther-2','esther-3','yetzurim-2','yetzurim-3','yetzurim-4','metzoraim-5','raba-1'}   # mostly bare paper: even out the light
-GRAY = {**{f'tzelem-{i}':.2 for i in range(2,9)}, 'yetzurim-2':.35,'yetzurim-3':.35,'yetzurim-4':.35, 'metzoraim-5':.8}  # printed in black and white: how much color to keep
+FLAT = {'tzelem-special-3','tzelem-special-4','haggadah',*[f'haggadah-{i}' for i in range(1,8)],'esther-2','esther-3','yetzurim-2','yetzurim-3','yetzurim-4','metzoraim-5','raba-1'}   # mostly bare paper: even out the light
+GRAY = {'tzelem-special':.75,**{f'tzelem-special-{i}':.2 for i in range(1,5)},**{f'tzelem-{i}':.2 for i in range(2,9)}, 'yetzurim-2':.35,'yetzurim-3':.35,'yetzurim-4':.35, 'metzoraim-5':.8}  # printed in black and white: how much color to keep
 RED = {'haggadah',*[f'haggadah-{i}' for i in range(1,8)]}   # printed in black and red only: anything else becomes gray
 lin = lambda v: np.where(v<=.04045, v/12.92, ((v+.055)/1.055)**2.4)
 srgb = lambda v: np.where(v<=.0031308, v*12.92, 1.055*np.maximum(v,1e-9)**(1/2.4)-.055)
@@ -37,6 +38,9 @@ def scan(a, name):
         y = (v@np.float32([.299,.587,.114]))[...,None]; v = y+(v-y)*GRAY[name]
     if name in RED:
         y = (v@np.float32([.299,.587,.114]))[...,None]; v = y+(v-y)*np.clip((v[...,:1]-v[...,1:].max(-1,keepdims=True)-.08)/.12, 0, 1)
+    if name == 'tzelem-special':   # black jacket with gold-colored laser cuts: the brown was lamp glare
+        y = (v@np.float32([.299,.587,.114]))[...,None]; m = np.clip((y-.45)/.15, 0, 1); d = .085+.3*np.maximum(y-.12, 0)**1.25
+        v = v*m+(d*np.float32([.98,.99,1.03]))*(1-m)
     v = v.astype(np.float32); y = v@np.float32([.299,.587,.114])
     d = y-cv2.GaussianBlur(y, (0,0), 1.3)
     return (np.clip(v+.55*d[...,None], 0, 1)*255+.5).astype(np.uint8)[:,:,::-1]

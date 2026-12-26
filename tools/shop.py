@@ -118,6 +118,15 @@ BOOKS = [
          en=('HaTzelem', 'The Image: a Jewish graphic novella by Avraham Guy, almost without words', ''),
          desc=dict(he='עולם מרובע בשחור־לבן, שבו אנשים מרובעים חיים לפי דת הנימוסים. דור אחרי דור הם מגדלים את ילדיהם על אותה טעות, שאין במציאות דבר מחוץ למרובע, עד שכולם משועבדים להיגיון של השכל האנושי.',
                    en='A square world in black and white, where square people live by the religion of manners. Generation after generation they raise their children on the same mistake, that nothing exists outside the square, until everyone is enslaved to the logic of the human mind.')),
+    dict(id='tzelem-special', price=300, tag=dict(he='מהדורה מיוחדת', en='Special edition'), img=('book-tzelem-special.webp', 1025, 1500),
+         more=[('book-tzelem-special-1.webp', 936, 1400, 'עמוד השער: הצלם, נובלה גראפית מאת אברהם גיא', 'The title page'),
+               ('book-tzelem-special-2.webp', 912, 1400, 'תרנגול וחיה בעלת גוף מרובע', 'A rooster and an animal, built of flat planes'),
+               ('book-tzelem-special-3.webp', 913, 1400, 'מגן דוד בשכבות צבע', 'A Star of David in layers of paint'),
+               ('book-tzelem-special-4.webp', 919, 1400, 'עמוד טקסט: האריז״ל על עיגולים ויושר', 'A text page: the Arizal on circles and straightness')],
+         he=('הצֶּלֶם, מהדורה מיוחדת', 'נובלה גרפית של אברהם גיא, עם ג׳קט בחיתוך לייזר ודפים ייחודיים', 'הוצאת אמנות לעם, 2005'),
+         en=('HaTzelem, special edition', 'A graphic novella by Avraham Guy, with a laser-cut jacket and unique pages', 'Omanut La’am, 2005'),
+         desc=dict(he='המהדורה המיוחדת של הנובלה הגרפית על העולם המרובע: ג׳קט עם חיתוך לייזר, ובפנים דפים ייחודיים שאינם במהדורה הרגילה.',
+                   en='The special edition of the graphic novella about a square world: a laser-cut jacket, and unique pages inside that are not in the regular edition.')),
     dict(id='haggadah', price=100, img=('book-haggadah.webp', 1108, 1500),
          more=[('book-haggadah-1.webp', 982, 1400, 'קדש, סדר כוונת כוס א׳', 'Kadesh, with the intentions for the first cup'),
                ('book-haggadah-2.webp', 953, 1400, 'מגיד: הא לחמא עניא', 'Maggid: Ha Lachma Anya'),
@@ -217,10 +226,11 @@ function pick(first){
 $('all').onclick=e=>{e.preventDefault();history.pushState(null,'',location.pathname+location.search);pick()};
 addEventListener('hashchange',()=>pick());addEventListener('popstate',()=>pick());pick(true);
 """
+def label(b, l, t): return b['tag'][l] if b.get('tag') else t['last'] if b.get('last') else ''
 def catalog(l, t):
     li = ''
     for b in BOOKS:
-        f, w, h = b['img']; tag = f'<span class="tag">{t["last"]}</span>' if b.get('last') else ''
+        f, w, h = b['img']; tag = f'<span class="tag">{label(b, l, t)}</span>' if label(b, l, t) else ''
         li += f'<li><a href="#{b["id"]}">{tag}<img src="img/{f}?v=2" width="{w}" height="{h}" alt=""><b>{b[l][0]}</b><i>' + (f'₪{b["price"]}' if b['price'] else t['ask']) + '</i></a></li>\n'
     return f'<ul class="cat" aria-label="{t["all"]}">\n{li}</ul>'
 def one(pat, s):
@@ -239,7 +249,7 @@ def book(b, l, t, i):
         f, w, h = b['img']; pic = zoom(f, w, h, f'{t["cover"]} {name}', t, '')
     else: pic = f'<div class="empty hand">{t["photo"]}</div>'
     price = f'<p class="price">₪{b["price"]}</p>' if b['price'] else f'<p class="price soon">{t["ask"]}</p>'
-    if b.get('last'): price = f'<p class="last">{t["last"]}</p>' + price
+    if label(b, l, t): price = f'<p class="last">{label(b, l, t)}</p>' + price
     col = ('var(--blue)', 'var(--red)', 'var(--sun)')[i % 3]
     return f'''<li class="book" id="{b['id']}"><div class="layer"><div class="scrap" style="background:{col};width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg">{pic}</figure></div>
 <div><h2>{name}</h2><p class="sub">{sub}</p>{pub}{desc}{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
