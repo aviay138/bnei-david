@@ -12,7 +12,7 @@ BOOKS = [
                ('book-esther-4.webp', 1240, 1230, 'כפולת ציורים על עמודים מלאים', 'A spread of full-page paintings')],
          he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת המעבר'),
          en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', 'HaMaavar Publishing')),
-    dict(id='bereshit', price=None, img=('book-bereshit.webp', 1153, 1500),
+    dict(id='bereshit', price=200, img=('book-bereshit.webp', 1153, 1500),
          more=[('book-bereshit-1.webp', 1017, 1400, 'בני ציה יושבים ליד אגם, בין עצים מפותלים', 'People of Tziah by a lake, among twisted trees'),
                ('book-bereshit-2.webp', 1000, 1400, 'חומות וכיפות של ירושלים, ודמות קטנה מאירה למרגלותיהן', 'The walls and domes of Jerusalem, with a small glowing figure below'),
                ('book-bereshit-3.webp', 1006, 1400, 'עמוד קומיקס: שלמה המלך ובניהו בן יהוידע', 'A comic page: King Solomon and Benayahu ben Yehoyada'),
