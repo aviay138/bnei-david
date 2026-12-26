@@ -59,6 +59,16 @@ BOOKS = [
          en=('Talsam', 'A graphic novella by Avraham Guy, based on one of the visions Rabbi Chaim Vital recorded in his Book of Visions (Sefer HaChezyonot)', 'HaMaavar Publishing'),
          desc=dict(he='חלום בלהות שחלם רבי חיים ויטל על אבן אחת שנהפכה למפלצת מצמררת שבאה להילחם איתו...</p><p class="desc">חלום זה משקף את מלחמות הס״מ וגונדא (פמליה) דיליה (שלו) יחד עם כוח הקדושה, שכל אחד מנסה להכניע את שכנגדו, וכמה חלומות מסוג זה מצויים בספר ״החזיונות״ של רבי חיים ויטל זצ״ל.</p><p class="desc">חזיון הטאלסאם נמצא בספר החזיונות, דף קס״ז, אות מ״ד.',
                    en='A nightmare dreamed by Rabbi Chaim Vital, about a stone that turned into a chilling monster and came to fight him...</p><p class="desc">The dream reflects the wars of Samael and his host with the power of holiness, each trying to subdue the other. Several dreams of this kind appear in Rabbi Chaim Vital’s Book of Visions.</p><p class="desc">The vision of the Talsam is found in the Book of Visions, page 167, section 44.')),
+    dict(id='arka', price=None, img=('book-arka.webp', 1056, 1500),
+         more=[('book-arka-1.webp', 953, 1400, 'האיש מתעורר בארץ ארקא, מוקף בדמויות שקוראות לו אבא', 'The man wakes in the land of Arka, surrounded by figures who call him father'),
+               ('book-arka-2.webp', 944, 1400, 'האיש נמלט אל ההר', 'The man flees to the mountain'),
+               ('book-arka-3.webp', 908, 1400, 'עמוד קומיקס: הגעת לארץ ארקא', 'A comic page: “You have reached the land of Arka”'),
+               ('book-arka-4.webp', 1150, 1100, 'עמוד מתוך החוברת: סדרת חוברות קומיקס של הוצאת המעבר', 'A page from the book: the HaMaavar comic book series'),
+               ('book-arka-5.webp', 981, 1400, 'גב החוברת', 'The back cover')],
+         he=('הנפילה לארץ ארקא', 'מעשיות משבע ארצות: חוברת קומיקס של אברהם גיא', 'הוצאת המעבר, 2022'),
+         en=('The Fall to the Land of Arka', 'Tales from the Seven Lands: a comic book by Avraham Guy', 'HaMaavar Publishing, 2022'),
+         desc=dict(he='מעשה באדם שנפל לארץ ארקא ועובר שם הרפתקה.</p><p class="desc"><b>ספר בהמשכים, חלק ראשון.</b> חכו לחלק השני, עובדים עליו עכשיו.</p><p class="desc">״המעבר היא הוצאה לאור של קומיקס, שאוב כל כולו מעולם המדרשים, התלמוד וספר הזוהר.״',
+                   en='The story of a man who fell to the land of Arka, and the adventure he goes through there.</p><p class="desc"><b>A continuing story, part one.</b> Part two is in the works.</p><p class="desc">“HaMaavar is a publisher of comics drawn entirely from the world of the Midrash, the Talmud and the Zohar.”')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
