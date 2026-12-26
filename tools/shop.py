@@ -12,22 +12,32 @@ BOOKS = [
                ('book-esther-4.webp', 1240, 1230, 'כפולת ציורים על עמודים מלאים', 'A spread of full-page paintings')],
          he=('מגילת הצינורות', 'ספר מגילת אסתר עם ציורים של אברהם גיא', 'הוצאת המעבר'),
          en=('The Scroll of Pipes', 'The Book of Esther with paintings by Avraham Guy (Megillat HaTzinorot)', 'HaMaavar Publishing')),
+    dict(id='bereshit', price=None, img=('book-bereshit.webp', 1153, 1500),
+         more=[('book-bereshit-1.webp', 1017, 1400, 'בני ציה יושבים ליד אגם, בין עצים מפותלים', 'People of Tziah by a lake, among twisted trees'),
+               ('book-bereshit-2.webp', 1000, 1400, 'חומות וכיפות של ירושלים, ודמות קטנה מאירה למרגלותיהן', 'The walls and domes of Jerusalem, with a small glowing figure below'),
+               ('book-bereshit-3.webp', 1006, 1400, 'עמוד קומיקס: שלמה המלך ובניהו בן יהוידע', 'A comic page: King Solomon and Benayahu ben Yehoyada'),
+               ('book-bereshit-4.webp', 983, 1400, 'עמוד קומיקס: רבי יוסי, דמות שראשה נורה מאירה', 'A comic page: Rabbi Yosi, a figure with a light bulb for a head')],
+         he=('מעשה בראשית', 'ספר קומיקס של אברהם גיא', 'יצא לאור בשנת 2006, ללא שום שימוש בבינה מלאכותית'),
+         en=('Ma’aseh Bereshit', 'The Work of Creation: a comic book by Avraham Guy', 'First published in 2006, with no use of AI'),
+         desc=dict(he='מארצות הנמוכות יותר מגיהנם ועד הרקיע השביעי. טביעתו של חכם קדמון באוקיינוס, מפגשים מן הסוג השלישי שערכו חכמי המשנה, הגות פילוסופית על אחדות היקום, ניסויים מדעיים של שלמה המלך ויחסיו עם שדים: כל אלה מצטרפים לאפוס רחב יריעה השולח אותנו לעולמות ותודעות רחוקים, כפי שהם מתוארים בספרות הקבלית. הספר נכתב בשפת הקומיקס והנובלה הגראפית העכשווים, ומשלב טכניקות רבות ומגוונות כגון ציור, פיסול, קולאז׳ וגרפיקת מחשב.',
+                   en='From lands lower than Gehinnom up to the seventh heaven. An ancient sage drowning in the ocean, close encounters of the third kind held by the sages of the Mishnah, philosophical thought on the unity of the universe, King Solomon’s scientific experiments and his dealings with demons: all join in a sweeping epic that sends us to distant worlds and states of mind, as described in Kabbalistic literature. Told in the language of contemporary comics and the graphic novella, it combines painting, sculpture, collage and computer graphics.')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
     lead='הספרים של אברהם גיא, ישר מבני דוד בפלורנטין.', desc='חנות הספרים של בני דוד: ספרים מצוירים של אברהם גיא, בהזמנה ישירה מבית הכנסת בפלורנטין, תל אביב.',
-    buy='להזמנה בוואטסאפ', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
+    buy='להזמנה בוואטסאפ', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על המחבר', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
  'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='Book shop | Bnei David Florentin', h='The shop',
     lead='Avraham Guy’s books, straight from Bnei David in Florentin.', desc='The Bnei David book shop: illustrated books by Avraham Guy, ordered directly from the synagogue in Florentin, Tel Aviv.',
-    buy='Order on WhatsApp', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
+    buy='Order on WhatsApp', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About the author', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
 }
 CSS = """<style>
 #shop{padding-top:clamp(40px,5vw,72px)}
 #shop .lead{margin-top:22px;font-size:1.375rem}
 #shop h1{margin:0;font:900 clamp(4rem,11vw,9rem)/.95 Dfus,Ruhl,serif}
-.books{display:grid;gap:64px;margin:64px 0 0;padding:0;list-style:none}
+.books{display:grid;gap:clamp(80px,9vw,130px);margin:64px 0 0;padding:0;list-style:none}
 .book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,6vw,90px);align-items:center}
 .book h2{font-size:clamp(2.5rem,5vw,4.25rem)}.book .sub{font-size:1.375rem;margin-top:14px}.book .pub{margin-top:4px}
+.book .desc{margin-top:18px;max-width:40em}
 .price{font:900 3.25rem/1 Dfus,Ruhl,serif;font-variant-numeric:lining-nums;margin:26px 0 24px}.price.soon{font-size:1.75rem;color:var(--red)}
 .book .pic{width:fit-content;max-width:min(100%,380px);margin-inline:auto}
 .book button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
@@ -54,13 +64,14 @@ def peek(b, l, t):
     return f'<div class="peek"><p class="hand">{t["inside"]}</p><ul>{lis}</ul></div>'
 def book(b, l, t, i):
     name, sub, pub = b[l]
+    desc = f'<p class="desc">{b["desc"][l]}</p>' if b.get('desc') else ''
     if b['img']:
         f, w, h = b['img']; pic = zoom(f, w, h, f'{t["cover"]} {name}', t, '')
     else: pic = f'<div class="empty hand">{t["photo"]}</div>'
     price = f'<p class="price">₪{b["price"]}</p>' if b['price'] else f'<p class="price soon">{t["ask"]}</p>'
     col = ('var(--blue)', 'var(--red)', 'var(--sun)')[i % 3]
     return f'''<li class="book" id="{b['id']}"><div class="layer"><div class="scrap" style="background:{col};width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg">{pic}</figure></div>
-<div><h2>{name}</h2><p class="sub">{sub}</p><p class="pub">{pub}</p>{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
+<div><h2>{name}</h2><p class="sub">{sub}</p><p class="pub">{pub}</p>{desc}{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
 for l, t in TXT.items():
     s = (ROOT/t['src']).read_text('utf8')
     head = s[:s.index('<header>')]
@@ -88,6 +99,7 @@ for l, t in TXT.items():
 <ul class="books">
 {chr(10).join(book(b, l, t, i) for i, b in enumerate(BOOKS))}
 </ul></div></section>
+<section id="author" style="padding-top:0"><div class="in two" style="align-items:start"><h2>{t["about"]}</h2><p>{t["bio"]}</p></div></section>
 <section class="how t b" style="--tear:url(img/tear-paper.svg);--flip:1"><div class="in two"><h2>{t["how"]}</h2><p style="font-size:1.25rem">{t["steps"]}</p></div></section>
 </main>
 <dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}" alt=""><button type="button">{t["close"]}</button></dialog>
