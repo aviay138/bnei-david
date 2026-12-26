@@ -82,9 +82,10 @@ header .name{font:900 1.6875rem/1 Ruhl,serif;text-decoration:none;margin-inline-
 nav{display:flex;gap:22px}nav a{text-decoration:none;padding:11px 0;font-size:1.0625rem}
 .lang{font-weight:700;font-size:1rem;padding:10px 4px}
 header .give{background:var(--sun);font-weight:700;text-decoration:none;padding:9px 20px;border-radius:4px}header .give:hover{color:var(--ink);background:#FFE978}
+header .shop{font-weight:700;text-decoration:none;padding:7px 18px;border:2px solid var(--ink);border-radius:4px;white-space:nowrap}header .shop:hover,header .shop[aria-current]{background:var(--ink);color:#fff}
 #burger{display:none;width:44px;height:44px;border:0;background:none;padding:10px;cursor:pointer;color:var(--ink)}
 @media(max-width:1020px){#burger{display:block}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--paper);border-bottom:2px solid var(--ink);flex-direction:column;gap:0;padding:8px var(--pad) 16px}nav.show{display:flex}nav a{padding:13px 0;font-size:1.25rem;border-bottom:1px solid #CFCBC0}}
-@media(max-width:420px){header{gap:8px}header .give{padding:9px 14px}}
+@media(max-width:480px){header{gap:7px;padding-inline:14px}header .name{font-size:1.375rem;white-space:nowrap}header .give{padding:9px 11px}header .shop{padding:7px 10px}.lang{font-size:.9375rem;padding:10px 2px}#burger{width:40px;padding:8px}}
 </style>
 <header>
 <a class="name" href="#top">Bnei David</a>
@@ -92,6 +93,7 @@ header .give{background:var(--sun);font-weight:700;text-decoration:none;padding:
 <a href="#times">Times</a><a href="#about">About</a><a href="#activity">Activities</a><a href="#album">Photos</a><a href="#art">Art</a><a href="#watch">Videos & press</a><a href="#visit">Visit</a>
 </nav>
 <a class="lang" href="index.html" hreflang="he" lang="he">עברית</a>
+<a class="shop" href="shop-en.html">Shop</a>
 <a class="give" href="#donate">Donate</a>
 <button id="burger" type="button" aria-label="תפריט / Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
 </header>
