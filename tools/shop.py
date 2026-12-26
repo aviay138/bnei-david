@@ -117,6 +117,18 @@ BOOKS = [
          en=('HaTzelem', 'The Image: a Jewish graphic novella by Avraham Guy, almost without words', ''),
          desc=dict(he='עולם מרובע בשחור־לבן, שבו אנשים מרובעים חיים לפי דת הנימוסים. דור אחרי דור הם מגדלים את ילדיהם על אותה טעות, שאין במציאות דבר מחוץ למרובע, עד שכולם משועבדים להיגיון של השכל האנושי.',
                    en='A square world in black and white, where square people live by the religion of manners. Generation after generation they raise their children on the same mistake, that nothing exists outside the square, until everyone is enslaved to the logic of the human mind.')),
+    dict(id='haggadah', price=None, img=('book-haggadah.webp', 1108, 1500),
+         more=[('book-haggadah-1.webp', 982, 1400, 'קדש, סדר כוונת כוס א׳', 'Kadesh, with the intentions for the first cup'),
+               ('book-haggadah-2.webp', 953, 1400, 'מגיד: הא לחמא עניא', 'Maggid: Ha Lachma Anya'),
+               ('book-haggadah-3.webp', 900, 1360, 'עבדים היינו לפרעה במצרים', 'Avadim Hayinu: We were slaves to Pharaoh in Egypt'),
+               ('book-haggadah-4.webp', 930, 1370, 'אנו ובנינו ובני בנינו', 'The continuation of Avadim Hayinu'),
+               ('book-haggadah-5.webp', 931, 1400, 'ארבעת הבנים, כנגד ארבע הכוסות וארבעת העולמות', 'The Four Sons, set against the four cups and the four worlds'),
+               ('book-haggadah-6.webp', 880, 1330, 'ברוך שומר הבטחתו לישראל', 'Baruch Shomer Havtachato'),
+               ('book-haggadah-7.webp', 920, 1390, 'והיא שעמדה לאבותינו ולנו', 'Vehi She’amda')],
+         he=('הגדה של פסח', 'על פי המקובל מוהר״ר יעקב קאפיל ליפשיץ ז״ל ממעזיריטש', 'מאת אברהם גיא · הוצאת המעבר'),
+         en=('Passover Haggadah', 'Following the Kabbalist Rabbi Yaakov Koppel Lifshitz of Mezeritch', 'By Avraham Guy · HaMaavar Publishing'),
+         desc=dict(he='טקסט ההגדה באותיות אדומות גדולות, ומסביבו כוונות וביאורים קבליים בכתב יד וציורים בשחור־לבן.',
+                   en='The text of the Haggadah in large red letters, surrounded by handwritten Kabbalistic intentions and commentary and by black-and-white drawings.')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
