@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bneidavid.avihaydigital.com/sitemap.xml

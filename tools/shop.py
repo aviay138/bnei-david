@@ -1,7 +1,7 @@
 """Builds shop.html and shop-en.html from BOOKS, reusing the header, footer and styles of index.html / en.html.
 Add a book: put its photo in img/, add an entry to BOOKS, run `python3 tools/shop.py`.
 price: number in shekels, or None while unknown. last=True shows a "last copies" label. img: (file, width, height), or None. more: inside pages, (file, width, height, Hebrew alt, English alt)."""
-import re, pathlib, sys
+import re, pathlib, sys, json, html
 LAYOUT = 'shelf'   # 'grid' = wall of covers, 'shelf' = covers standing on blue shelves
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://bneidavid.avihaydigital.com/'
@@ -142,10 +142,10 @@ BOOKS = [
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='הוצאת המעבר | נובלות גרפיות | בני דוד פלורנטין', h='הוצאת הַמֶּעֵבֵר', kind='נובלות גרפיות',
-    desc='חנות הספרים של בני דוד: ספרים מצוירים של אברהם גיא ומאיר סרוניא, בהזמנה ישירה מבית הכנסת בפלורנטין, תל אביב.',
+    desc='הוצאת הַמֶּעֵבֵר: נובלות גרפיות וספרי קומיקס של אברהם גיא ומאיר סרוניא, עם סיפורים מהזוהר ומהתלמוד. הקטלוג המלא והמחירים, בית הכנסת בני דוד בפלורנטין.',
     buy='להזמנה בוואטסאפ', last='עותקים אחרונים', ask='המחיר יתווסף בקרוב', photo='תמונת הספר תתווסף כאן', inside='הצצה פנימה', about='על אברהם גיא', bio='עושר הביטוי של האמנות הפלסטית והקולנוע הן תבנית נוף מולדתו של אברהם גיא, בסביבת אמנים ביפו בה גדל ובלימודיו בבית ספר אבני. בגיל 22 פילס את דרכו אל היהדות וגילה עולם הפוך. עולם מילולי, מצומצם בויזואליות ועשיר בתכניו המופשטים. לדבריו, תיקון העולם על פי הקבלה הוא חיבור העליונים עם התחתונים. בשנים האחרונות הוא רואה אתגר לבטא את פנימיות התכנים אותם הוא לומד בכלים החיצוניים אותם ספג מינקותו. מרחב הפעולה של אברהם גיא הוא עולם הקומיקס האוונגארדי, המדע הבדיוני והנובלה הגראפית האפילה של שני העשורים האחרונים – אל תוכו הוא יוצק תוכן מפתיע.', zoom='הגדלה', close='סגירה', how='איך מזמינים?', back='לכל הספרים', prev='הספר הקודם', next='הספר הבא', all='כל הספרים', steps='לוחצים על ״להזמנה בוואטסאפ״ ליד הספר, ואנחנו חוזרים אליכם לתאם תשלום ומסירה.', cover='כריכת הספר'),
  'en': dict(src='en.html', out='shop-en.html', other='shop.html', title='HaMe’ever Publishing | Graphic novellas | Bnei David Florentin', h='HaMe’ever Publishing', kind='Graphic novellas',
-    desc='The Bnei David book shop: illustrated books by Avraham Guy and Meir Sarunia, ordered directly from the synagogue in Florentin, Tel Aviv.',
+    desc='HaMe’ever Publishing: graphic novellas and comic books by Avraham Guy and Meir Sarunia, with stories from the Zohar and the Talmud. Full catalogue and prices, Bnei David synagogue, Florentin.',
     buy='Order on WhatsApp', last='Last copies', ask='Price coming soon', photo='Book photo goes here', inside='A look inside', about='About Avraham Guy', bio='The rich expression of visual art and cinema is Avraham Guy’s native landscape, from the artists’ surroundings in Jaffa where he grew up to his studies at the Avni school. At 22 he made his way to Judaism and discovered an opposite world: verbal, sparse in images and rich in abstract ideas. In his words, repairing the world according to Kabbalah means joining the upper with the lower. In recent years he has taken on the challenge of expressing the inner meaning of what he studies with the outward tools he absorbed since infancy. He works in the world of avant-garde comics, science fiction and the dark graphic novella of the last two decades, and pours surprising content into it.', zoom='Enlarge', close='Close', how='How do I order?', back='All books', prev='Previous book', next='Next book', all='All books', steps='Tap “Order on WhatsApp” next to the book and we’ll get back to you to arrange payment and delivery.', cover='Cover of'),
 }
 CSS = """<style>
@@ -253,6 +253,16 @@ def book(b, l, t, i):
     col = ('var(--blue)', 'var(--red)', 'var(--sun)')[i % 3]
     return f'''<li class="book" id="{b['id']}"><div class="layer"><div class="scrap" style="background:{col};width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg">{pic}</figure></div>
 <div><h2>{name}</h2><p class="sub">{sub}</p>{pub}{desc}{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
+def plain(x): return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x))).strip()
+def data(l, t):
+    """Book list for search engines (schema.org), always the same names and prices as the page."""
+    items = []
+    for i, b in enumerate(BOOKS, 1):
+        p = {'@type': ['Product', 'Book'], 'name': re.sub('[\u0591-\u05c7]', '', b[l][0]), 'url': f'{SITE}{t["out"]}#{b["id"]}', 'inLanguage': 'he',
+             'image': f'{SITE}img/{b["img"][0]}?v=2', 'description': plain(b[l][1] + '. ' + (b['desc'][l] if b.get('desc') else ''))[:600]}
+        if b['price']: p['offers'] = {'@type': 'Offer', 'price': b['price'], 'priceCurrency': 'ILS', 'availability': 'https://schema.org/' + ('LimitedAvailability' if b.get('last') else 'InStock'), 'url': p['url']}
+        items.append({'@type': 'ListItem', 'position': i, 'item': p})
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': t['title'], 'itemListElement': items}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
 for l, t in TXT.items():
     s = (ROOT/t['src']).read_text('utf8')
     head = s[:s.index('<header>')]
@@ -289,5 +299,6 @@ for l, t in TXT.items():
 <dialog id="zoom"><img src="img/{BOOKS[0]['img'][0]}?v=2" alt=""><button type="button">{t["close"]}</button></dialog>
 '''
     head = head.replace('<html ', f'<html class="{LAYOUT}" ', 1).replace('<style>', '<script>document.documentElement.classList.add("js")</script>\n<style>', 1)
+    head = head.replace('<meta property="og:url"', data(l, t)+'<meta property="og:url"', 1)
     page = head+header+'\n'+main+foot+'\n'+tail+f"<script>\n{{\nconst $=i=>document.getElementById(i), root=document.documentElement;\n{js}\n{ZOOM}{PICK}{menu}}}\n</script>\n</body>\n</html>\n"
     (ROOT/t['out']).write_text(page, 'utf8'); print(t['out'], len(page))
