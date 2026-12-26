@@ -69,6 +69,17 @@ BOOKS = [
          en=('The Fall to the Land of Arka', 'Tales from the Seven Lands: a comic book by Avraham Guy', 'HaMaavar Publishing, 2022'),
          desc=dict(he='מעשה באדם שנפל לארץ ארקא ועובר שם הרפתקה.</p><p class="desc"><b>ספר בהמשכים, חלק ראשון.</b> חכו לחלק השני, עובדים עליו עכשיו.</p><p class="desc">״המעבר היא הוצאה לאור של קומיקס, שאוב כל כולו מעולם המדרשים, התלמוד וספר הזוהר.״',
                    en='The story of a man who fell to the land of Arka, and the adventure he goes through there.</p><p class="desc"><b>A continuing story, part one.</b> Part two is in the works.</p><p class="desc">“HaMaavar is a publisher of comics drawn entirely from the world of the Midrash, the Talmud and the Zohar.”')),
+    dict(id='raba', price=100, img=('book-raba.webp', 1048, 1500),
+         more=[('book-raba-1.webp', 912, 1400, 'רבה בר בר חנה רואה צפרדע גדולה כמו כרך של שישים בתים', 'Rabbah bar bar Hana sees a frog as big as a town of sixty houses'),
+               ('book-raba-2.webp', 965, 1400, 'הצפרדע הענקית בתוך העיר', 'The giant frog in the city'),
+               ('book-raba-3.webp', 941, 1400, 'התנין והצפרדע', 'The crocodile and the frog'),
+               ('book-raba-4.webp', 884, 1400, 'בא תנין ובלע לאותו צפרדע', 'A crocodile came and swallowed the frog'),
+               ('book-raba-5.webp', 951, 1400, 'אסטרונאוט עם ציצית בחלל, ודברי רב פפא בר שמואל', 'An astronaut wearing tzitzit in space, with the words of Rav Pappa bar Shmuel'),
+               ('book-raba-6.webp', 996, 1400, 'גב הספר', 'The back cover')],
+         he=('מעשה מרבה בר בר חנה', 'אגדות חז״ל בקומיקס של אברהם גיא', 'הוצאת המעבר'),
+         en=('The Tale of Rabbah bar bar Hana', 'Legends of the Sages in a comic book by Avraham Guy', 'HaMaavar Publishing'),
+         desc=dict(he='אגדות מופלאות משנים קדמוניות.</p><p class="desc">״שלא כשאר האגדות הרבות הקדמוניות שונים הם אגדות של רבה בר בר חנה במוזרותם, ועל כן הציתו את סקרנותם של רבים וגם מבין אומות העולם.״</p><p class="desc"><b>מתוך גב הספר</b>',
+                   en='Wondrous legends from ancient times.</p><p class="desc">“Unlike the many other ancient legends, those of Rabbah bar bar Hana stand apart in their strangeness, and so they have sparked the curiosity of many, among the nations of the world as well.”</p><p class="desc"><b>From the back cover (translated)</b>')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
