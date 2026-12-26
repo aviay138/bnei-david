@@ -104,6 +104,19 @@ BOOKS = [
          en=('The Demon in Abaye’s Study Hall', 'An illustrated book based on the Talmud, tractate Kiddushin 29b', 'HaMaavar Publishing, 2024'),
          desc=dict(he='סיפור תלמודי על מלחמתו של אחד החכמים עם שד בעל שבעה ראשים.</p><p class="desc">״מסופר על נס שקרה לו לרב אחא בר יעקב כששלח את בנו רב יעקב ללמוד אצל חכם אביי. לאחר שהבן לא סיפק את רצון אביו הלך רב אחא ללמוד במקומו.״</p><p class="desc"><b>מתוך פתיחת הסיפור</b>',
                    en='A Talmudic story of one sage’s battle with a seven-headed demon.</p><p class="desc">“It is told of a miracle that happened to Rav Acha bar Yaakov when he sent his son, Rav Yaakov, to study with the sage Abaye. When the son did not satisfy his father, Rav Acha went to study in his place.”</p><p class="desc"><b>From the opening of the story (translated)</b>')),
+    dict(id='tzelem', price=None, img=('book-tzelem.webp', 1039, 1500),
+         more=[('book-tzelem-1.webp', 960, 1400, 'עמוד השער: ספר הצלם', 'The title page: The Book of the Tzelem'),
+               ('book-tzelem-2.webp', 933, 1400, 'אנשים מרובעים ואופניים עם גלגלים מרובעים', 'Square people, and bicycles with square wheels'),
+               ('book-tzelem-3.webp', 949, 1400, 'דמות מרובעת, ובבועה: היא צהובה ועגולה', 'A square figure, and a speech bubble: “It is yellow and round”'),
+               ('book-tzelem-4.webp', 936, 1400, 'רוכב אופנוע עם גלגלים מרובעים בעיר', 'A motorcyclist on square wheels in the city'),
+               ('book-tzelem-5.webp', 930, 1370, 'ילדים ברחוב, וילד בפתח כיתה א׳', 'Children in the street, and a child at the door of first grade'),
+               ('book-tzelem-6.webp', 948, 1400, 'דמות יושבת וקוראת', 'A figure sitting and reading'),
+               ('book-tzelem-7.webp', 933, 1400, 'דמות רכונה בחדר אפל', 'A figure bent over in a dark room'),
+               ('book-tzelem-8.webp', 927, 1400, 'קשת של קווים ישרים בשחור־לבן', 'A rainbow of straight lines in black and white')],
+         he=('הצֶּלֶם', 'נובלה גרפית יהודית של אברהם גיא, כמעט ללא מילים', ''),
+         en=('HaTzelem', 'The Image: a Jewish graphic novella by Avraham Guy, almost without words', ''),
+         desc=dict(he='עולם מרובע בשחור־לבן, שבו אנשים מרובעים חיים לפי דת הנימוסים. דור אחרי דור הם מגדלים את ילדיהם על אותה טעות, שאין במציאות דבר מחוץ למרובע, עד שכולם משועבדים להיגיון של השכל האנושי.',
+                   en='A square world in black and white, where square people live by the religion of manners. Generation after generation they raise their children on the same mistake, that nothing exists outside the square, until everyone is enslaved to the logic of the human mind.')),
 ]
 TXT = {
  'he': dict(src='index.html', out='shop.html', other='shop-en.html', title='חנות הספרים | בני דוד פלורנטין', h='החנות',
@@ -147,6 +160,7 @@ def peek(b, l, t):
     return f'<div class="peek"><p class="hand">{t["inside"]}</p><ul>{lis}</ul></div>'
 def book(b, l, t, i):
     name, sub, pub = b[l]
+    pub = pub and f'<p class="pub">{pub}</p>'
     desc = f'<p class="desc">{b["desc"][l]}</p>' if b.get('desc') else ''
     if b['img']:
         f, w, h = b['img']; pic = zoom(f, w, h, f'{t["cover"]} {name}', t, '')
@@ -154,7 +168,7 @@ def book(b, l, t, i):
     price = f'<p class="price">₪{b["price"]}</p>' if b['price'] else f'<p class="price soon">{t["ask"]}</p>'
     col = ('var(--blue)', 'var(--red)', 'var(--sun)')[i % 3]
     return f'''<li class="book" id="{b['id']}"><div class="layer"><div class="scrap" style="background:{col};width:62%;height:70%;top:-26px;left:-20px;transform:rotate(-5deg)"></div><div class="scrap dots" style="width:32%;height:34%;bottom:-24px;right:-14px;transform:rotate(6deg)"></div><figure class="pic" style="--r:1.4deg">{pic}</figure></div>
-<div><h2>{name}</h2><p class="sub">{sub}</p><p class="pub">{pub}</p>{desc}{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
+<div><h2>{name}</h2><p class="sub">{sub}</p>{pub}{desc}{price}<a class="btn wa" data-he="היי, אשמח להזמין את הספר ״{b['he'][0]}״" data-en="Hi, I’d like to order the book “{b['en'][0]}”" href="https://wa.me/972587943647">{t["buy"]}</a>{peek(b, l, t)}</div></li>'''
 for l, t in TXT.items():
     s = (ROOT/t['src']).read_text('utf8')
     head = s[:s.index('<header>')]
